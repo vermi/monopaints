@@ -49,7 +49,7 @@ Common changes:
 
 ### Stripe
 
-`tools/stripe_shop.py` creates one Stripe product, price and payment link per painting. Each link accepts a single payment, so an original cannot sell twice. It needs the shipping prices in `data/shop.json` (`settings.shipping.rates_usd`, one per canvas size; `0` means free shipping).
+`tools/stripe_shop.py` creates one Stripe product, price and payment link per painting. Each link accepts a single payment, so an original cannot sell twice. It needs the shipping prices in `data/shop.json` (`settings.shipping.rates_usd`, one per canvas size; `0` means free shipping: the checkout still collects the address but adds no shipping charge).
 
 The script reads the Stripe key from the `STRIPE_API_KEY` environment variable or from the macOS Keychain. To store a key in the Keychain (it asks for the key and keeps it out of files and shell history):
 

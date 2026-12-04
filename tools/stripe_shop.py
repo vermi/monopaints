@@ -144,6 +144,7 @@ def product_fields(data, work):
                        f"{work['year']}. From the series {series}. One of a kind.",
         "images": [f"{settings['site']}/assets/works/{work['slug']}-1600.jpg"],
         "url": f"{settings['site']}/shop/{work['slug']}/",
+        "type": "good",
         "shippable": True,
         "active": True,
         "metadata": {"slug": work["slug"]},
@@ -179,10 +180,16 @@ def plan(data):
 
 
 def ensure_rate(stripe, data, state, size):
+    """Shipping rate id for a canvas size, or None when shipping is free."""
     settings = data["settings"]["shipping"]
     cents = int(round(settings["rates_usd"][size] * 100))
-    label = "Free shipping" if cents == 0 else settings["label"]
+    label = settings["label"]
     current = state["shipping_rates"].get(size)
+    if cents == 0:
+        if current:
+            stripe.call("POST", f"/shipping_rates/{current['id']}", {"active": False})
+            del state["shipping_rates"][size]
+        return None
     if current and current["amount"] == cents and current["label"] == label:
         return current["id"]
     created = stripe.call("POST", "/shipping_rates", {
@@ -254,17 +261,19 @@ def ensure_link(stripe, data, state, work, price_id, rate_id):
         if remote and remote["active"] and unchanged:
             print(f"  {work['title']}: link is up to date")
             return
-    created = stripe.call("POST", "/payment_links", {
+    params = {
         "line_items": [{"price": price_id, "quantity": 1}],
         "restrictions": {"completed_sessions": {"limit": 1}},
         "shipping_address_collection": {"allowed_countries": wanted["countries"]},
-        "shipping_options": [{"shipping_rate": rate_id}],
         "after_completion": {"type": "redirect", "redirect": {"url": settings["site"] + "/shop/thanks/"}},
         "inactive_message": "This painting has sold.",
         "automatic_tax": {"enabled": wanted["tax"]},
         "payment_intent_data": {"description": f"{work['title']} (original painting)"},
         "metadata": {"slug": slug},
-    })
+    }
+    if rate_id:
+        params["shipping_options"] = [{"shipping_rate": rate_id}]
+    created = stripe.call("POST", "/payment_links", params)
     if current:
         stripe.call("POST", f"/payment_links/{current['link_id']}", {"active": False})
     state["works"][slug] = {"link_id": created["id"], "url": created["url"],
@@ -282,14 +291,15 @@ def setup(data, live):
     works = for_checkout(data)
     print(f"{'LIVE' if live else 'Test'} mode, {len(works)} paintings.")
 
+    rates = {}
     for size in sorted({size_key(w) for w in works}):
-        ensure_rate(stripe, data, state, size)
+        rates[size] = ensure_rate(stripe, data, state, size)
         save_json(path, state)
 
     for work in works:
         pid = ensure_product(stripe, data, work)
         price_id = ensure_price(stripe, work, pid)
-        rate_id = state["shipping_rates"][size_key(work)]["id"]
+        rate_id = rates[size_key(work)]
         ensure_link(stripe, data, state, work, price_id, rate_id)
         save_json(path, state)
 
