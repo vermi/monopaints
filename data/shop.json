@@ -42,7 +42,9 @@
       "status": "soon",
       "checkout": true,
       "note": "Best Landscape, AAU Spring Show 2026",
-      "alt": "Uncle’s Old House: a weathered white building with a tall tower and a greenhouse beside it, under a dark storm sky."
+      "alt": "Uncle’s Old House: a weathered white building with a tall tower and a greenhouse beside it, under a dark storm sky.",
+      "profile": "Traditional",
+      "depth_in": "7/8"
     },
     {
       "slug": "goojingin-undur",
@@ -55,7 +57,9 @@
       "status": "soon",
       "checkout": true,
       "note": "",
-      "alt": "Goojingin Undur: a crumbling two-story house with a sagging roof, seen from above and hemmed in by colorful apartment towers."
+      "alt": "Goojingin Undur: a crumbling two-story house with a sagging roof, seen from above and hemmed in by colorful apartment towers.",
+      "profile": "Traditional",
+      "depth_in": "7/8"
     },
     {
       "slug": "disconnected",
@@ -68,7 +72,9 @@
       "status": "soon",
       "checkout": true,
       "note": "",
-      "alt": "Disconnected: a red brick farmhouse on a green rise at sunset, with a radio mast and power lines overhead."
+      "alt": "Disconnected: a red brick farmhouse on a green rise at sunset, with a radio mast and power lines overhead.",
+      "profile": "Traditional",
+      "depth_in": "7/8"
     },
     {
       "slug": "the-way-back",
@@ -81,7 +87,9 @@
       "status": "soon",
       "checkout": true,
       "note": "",
-      "alt": "The Way Back: a white barn alone in a wide green field under a summer sky."
+      "alt": "The Way Back: a white barn alone in a wide green field under a summer sky.",
+      "profile": "Traditional",
+      "depth_in": "7/8"
     },
     {
       "slug": "palace-grill",
@@ -94,7 +102,9 @@
       "status": "soon",
       "checkout": true,
       "note": "",
-      "alt": "Palace Grill: a corner diner with a striped awning and a Sandwich Shop sign beside a crosswalk, under heavy clouds."
+      "alt": "Palace Grill: a corner diner with a striped awning and a Sandwich Shop sign beside a crosswalk, under heavy clouds.",
+      "profile": "Gallery",
+      "depth_in": "1 1/2"
     },
     {
       "slug": "reach",
@@ -107,7 +117,9 @@
       "status": "available",
       "checkout": true,
       "note": "",
-      "alt": "Reach: a roofless ruin of brick walls and empty window frames, with a small green plant growing from the top."
+      "alt": "Reach: a roofless ruin of brick walls and empty window frames, with a small green plant growing from the top.",
+      "profile": "Museum",
+      "depth_in": "2"
     },
     {
       "slug": "flow",
@@ -120,7 +132,9 @@
       "status": "available",
       "checkout": true,
       "note": "",
-      "alt": "Flow: a red brick building on a rocky shore, with waves breaking below a gray sky."
+      "alt": "Flow: a red brick building on a rocky shore, with waves breaking below a gray sky.",
+      "profile": "Museum",
+      "depth_in": "2"
     },
     {
       "slug": "expand",
@@ -133,7 +147,9 @@
       "status": "available",
       "checkout": true,
       "note": "",
-      "alt": "Expand: a half-demolished apartment building with a yellow excavator at its base."
+      "alt": "Expand: a half-demolished apartment building with a yellow excavator at its base.",
+      "profile": "Museum",
+      "depth_in": "2"
     },
     {
       "slug": "climb",
@@ -146,7 +162,9 @@
       "status": "available",
       "checkout": true,
       "note": "",
-      "alt": "Climb: a dark house covered in climbing green vines, behind a low wall."
+      "alt": "Climb: a dark house covered in climbing green vines, behind a low wall.",
+      "profile": "Museum",
+      "depth_in": "2"
     },
     {
       "slug": "settle",
@@ -159,7 +177,9 @@
       "status": "available",
       "checkout": true,
       "note": "",
-      "alt": "Settle: a sagging wooden house with a steep roof under a purple-gray sky."
+      "alt": "Settle: a sagging wooden house with a steep roof under a purple-gray sky.",
+      "profile": "Museum",
+      "depth_in": "2"
     },
     {
       "slug": "narrow",
@@ -172,7 +192,9 @@
       "status": "available",
       "checkout": true,
       "note": "",
-      "alt": "Narrow: a narrow alley between tall brick walls, with sunlight falling across the pavement."
+      "alt": "Narrow: a narrow alley between tall brick walls, with sunlight falling across the pavement.",
+      "profile": "Museum",
+      "depth_in": "2"
     }
   ]
 }

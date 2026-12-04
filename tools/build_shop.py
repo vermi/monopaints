@@ -53,6 +53,30 @@ def size(work):
     return f"{work['height_in']} × {work['width_in']} in"
 
 
+FRACTIONS = {"1/8": "⅛", "1/4": "¼", "3/8": "⅜", "1/2": "½", "5/8": "⅝", "3/4": "¾", "7/8": "⅞"}
+
+
+def depth(work):
+    """Canvas depth for display: "1 1/2" in the data becomes "1½ in"."""
+    whole, _, fraction = work["depth_in"].rpartition(" ")
+    return f"{whole}{FRACTIONS.get(fraction, fraction)} in"
+
+
+def profile(work):
+    """For example "Museum profile, 2 in deep", or "" when the data has no depth."""
+    if not work.get("depth_in"):
+        return ""
+    name = f"{work['profile']} profile, " if work.get("profile") else ""
+    line = f"{name}{depth(work)} deep"
+    return line[0].upper() + line[1:]
+
+
+def facts(work):
+    """One sentence of plain facts, used in page descriptions and the product feed."""
+    deep = f" ({depth(work)} deep)" if work.get("depth_in") else ""
+    return f"Original oil painting on canvas, {size(work)}{deep}, {work['year']}."
+
+
 def image_size(slug, width):
     with Image.open(os.path.join(WORKS_DIR, f"{slug}-{width}.jpg")) as im:
         return im.size
@@ -221,13 +245,12 @@ def product_page(data, work, links, test):
     for_sale = work["status"] == "available"
     link = links.get(slug, {}).get("url") if for_sale and work.get("checkout", True) else None
 
-    facts = f"Original oil painting on canvas, {size(work)}, {work['year']}."
     if sold:
-        description = f"{facts} Sold."
+        description = f"{facts(work)} Sold."
     elif soon:
-        description = f"{facts} Available soon."
+        description = f"{facts(work)} Available soon."
     else:
-        description = f"{facts} {money(work['price_usd'])}."
+        description = f"{facts(work)} {money(work['price_usd'])}."
     availability = "InStock" if for_sale else ("SoldOut" if sold else "OutOfStock")
 
     offer = {
@@ -243,7 +266,7 @@ def product_page(data, work, links, test):
         "@type": "Product",
         "name": title,
         "image": image,
-        "description": f"{facts} From the series {series}.",
+        "description": f"{facts(work)} From the series {series}.",
         "brand": {"@type": "Brand", "name": settings["artist"]},
         "offers": offer,
     }
@@ -253,6 +276,7 @@ def product_page(data, work, links, test):
         f'  <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
     )
 
+    deep = f"<br>{e(profile(work))}" if profile(work) else ""
     small = " product--small" if work["height_in"] <= 8 and work["width_in"] <= 8 else ""
     note = f'\n        <p class="product-note">{e(work["note"])}</p>' if work.get("note") else ""
     shipping = f" {e(settings['shipping_note'])}" if settings.get("shipping_note") else ""
@@ -294,7 +318,7 @@ def product_page(data, work, links, test):
       <div class="product-info">
         <p class="product-series">{e(series)}</p>
         <h1 class="product-title">{e(title)}</h1>
-        <p class="product-facts">{work["year"]}<br>{e(settings["medium"])}<br>{size(work)}</p>{note}
+        <p class="product-facts">{work["year"]}<br>{e(settings["medium"])}<br>{size(work)}{deep}</p>{note}
 {buy}
       </div>
     </div>
@@ -332,8 +356,7 @@ def write_feed(data):
             writer.writerow({
                 "id": work["slug"],
                 "title": work["title"],
-                "description": f"Original oil painting on canvas, {size(work)}, {work['year']}. "
-                               f"From the series {names[work['series']]}. One of a kind.",
+                "description": f"{facts(work)} From the series {names[work['series']]}. One of a kind.",
                 "availability": "out of stock" if sold else "in stock",
                 "condition": "new",
                 "price": f"{work['price_usd']}.00 USD",

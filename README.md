@@ -31,7 +31,7 @@ Then open http://localhost:8765.
 
 ## Shop
 
-The shop is built from `data/shop.json`. Each painting has a title, size, `price_usd`, a `status` (`available`; `soon`, which shows the price with "Available soon" and no buy button; `sold`; or `hidden` to leave it out of the shop) and `checkout` (`true` for a Stripe buy button, `false` for an "Email to buy" button).
+The shop is built from `data/shop.json`. Each painting has a title, size, canvas `profile` and `depth_in` (for example `"Gallery"` and `"1 1/2"`), `price_usd`, a `status` (`available`; `soon`, which shows the price with "Available soon" and no buy button; `sold`; or `hidden` to leave it out of the shop) and `checkout` (`true` for a Stripe buy button, `false` for an "Email to buy" button).
 
 The shop page lists paintings that can be bought first, then "available soon", then sold. Visitors can re-sort by price or series with the "Sort by" menu (`assets/site.js`).
 
