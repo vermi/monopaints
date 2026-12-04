@@ -4,21 +4,21 @@
     "artist": "Mono Munkhjargal",
     "email": "mono@monopaints.com",
     "medium": "Oil on canvas",
-    "shipping_note": "",
+    "shipping_note": "Shipping within the United States is free.",
     "shipping": {
       "countries": [
         "US"
       ],
       "label": "Shipping",
       "rates_usd": {
-        "6x6": null,
+        "6x6": 0,
         "18x24": null,
         "24x30": null,
         "40x30": null,
         "48x36": null
       }
     },
-    "stripe_tax": false
+    "stripe_tax": true
   },
   "series": [
     {
