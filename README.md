@@ -31,7 +31,7 @@ Then open http://localhost:8765.
 
 ## Shop
 
-The shop is built from `data/shop.json`. Each painting has a title, size, `price_usd`, a `status` (`available`, `sold`, or `hidden` to leave it out of the shop) and `checkout` (`true` for a Stripe buy button, `false` for an "Email to buy" button).
+The shop is built from `data/shop.json`. Each painting has a title, size, `price_usd`, a `status` (`available`; `soon`, which shows the price with "Available soon" and no buy button; `sold`; or `hidden` to leave it out of the shop) and `checkout` (`true` for a Stripe buy button, `false` for an "Email to buy" button).
 
 After any change to the data, rebuild and publish:
 
