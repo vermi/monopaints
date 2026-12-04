@@ -1,4 +1,4 @@
-// Full-screen viewer for the portfolio, and the copy-email button.
+// Full-screen viewer for paintings, the shop's sort menu, and the copy-email button.
 
 (function () {
   const dialog = document.querySelector(".lightbox");
@@ -57,6 +57,40 @@
       const dx = event.changedTouches[0].clientX - touchX;
       if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
       touchX = null;
+    });
+  }
+
+  // Shop: reorder the paintings from the "Sort by" menu.
+  const sort = document.querySelector("#shop-sort");
+  const list = document.querySelector("#shop-list");
+  if (sort && list) {
+    const items = Array.from(list.children);
+    const num = (item, key) => Number(item.dataset[key]);
+    const asListed = (a, b) => num(a, "index") - num(b, "index");
+    const availableFirst = (a, b) => num(a, "rank") - num(b, "rank") || asListed(a, b);
+    const orders = {
+      availability: availableFirst,
+      "price-asc": (a, b) => num(a, "price") - num(b, "price") || availableFirst(a, b),
+      "price-desc": (a, b) => num(b, "price") - num(a, "price") || availableFirst(a, b),
+      series: (a, b) => a.dataset.series.localeCompare(b.dataset.series) || asListed(a, b),
+    };
+    const apply = (order) => items.slice().sort(orders[order]).forEach((item) => list.appendChild(item));
+
+    sort.closest(".shop-sort").hidden = false;
+    // Keep the chosen order when coming back from a painting's page.
+    let saved = null;
+    try {
+      saved = sessionStorage.getItem("shop-sort");
+    } catch {}
+    if (saved && orders[saved]) {
+      sort.value = saved;
+      apply(saved);
+    }
+    sort.addEventListener("change", () => {
+      apply(sort.value);
+      try {
+        sessionStorage.setItem("shop-sort", sort.value);
+      } catch {}
     });
   }
 

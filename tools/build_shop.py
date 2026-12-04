@@ -150,17 +150,22 @@ def price_line(work):
     return price
 
 
-def card(settings, work):
+def card(data, work, index):
+    settings = data["settings"]
     slug = work["slug"]
+    series = next(s["title"] for s in data["series"] if s["id"] == work["series"])
     w, h = image_size(slug, 800)
-    return f"""        <li>
-          <a class="shop-card" href="/shop/{slug}/">
+    small = " shop-card--small" if work["height_in"] <= 8 and work["width_in"] <= 8 else ""
+    # The data attributes are what the sort menu in site.js orders by.
+    return f"""        <li data-index="{index}" data-rank="{LISTED.index(work["status"])}" data-price="{work["price_usd"]}" data-series="{e(series)}">
+          <a class="shop-card{small}" href="/shop/{slug}/">
             <img src="/assets/works/{slug}-800.jpg"
                  srcset="{srcset(slug)}"
                  sizes="(max-width: 52rem) 50vw, 23rem" width="{w}" height="{h}" loading="lazy" alt="">
             <span class="caption">
               <span class="title">{e(work["title"])}</span>, {work["year"]}<br>
               {e(settings["medium"])}, {size(work)}<br>
+              {e(series)}<br>
               {price_line(work)}
             </span>
           </a>
@@ -170,21 +175,10 @@ def card(settings, work):
 def shop_index(data, test):
     settings = data["settings"]
     listed = [w for w in data["works"] if w["status"] in LISTED]
-    sections = []
-    for series in data["series"]:
-        works = [w for w in listed if w["series"] == series["id"]]
-        if not works:
-            continue
-        small = all(w["height_in"] <= 8 and w["width_in"] <= 8 for w in works)
-        cards = "\n".join(card(settings, w) for w in works)
-        sections.append(f"""    <section class="series" aria-labelledby="{series["id"]}">
-      <div class="series-head">
-        <h2 id="{series["id"]}">{e(series["title"])}</h2>
-      </div>
-      <ul class="shop-grid{" shop-grid--small" if small else ""}">
-{cards}
-      </ul>
-    </section>""")
+    # Default order, also what visitors without JavaScript get: paintings that can be
+    # bought first, then "available soon", then sold. Within each, the order in the data.
+    indexed = sorted(enumerate(listed), key=lambda pair: (LISTED.index(pair[1]["status"]), pair[0]))
+    cards = "\n".join(card(data, work, index) for index, work in indexed)
     email = settings["email"]
     description = "Original oil paintings by Mono Munkhjargal for sale, from the series Faded Memory and Small Moments."
     body = f"""
@@ -192,7 +186,20 @@ def shop_index(data, test):
     <h1 class="page-title">Shop</h1>
     <p class="shop-lede">Original oil paintings for sale. There is only one of each.</p>
 
-{chr(10).join(s + chr(10) for s in sections)}
+    <p class="shop-sort" hidden>
+      <label for="shop-sort">Sort by</label>
+      <select id="shop-sort">
+        <option value="availability">Available first</option>
+        <option value="price-asc">Price, low to high</option>
+        <option value="price-desc">Price, high to low</option>
+        <option value="series">Series</option>
+      </select>
+    </p>
+
+    <ul class="shop-grid" id="shop-list">
+{cards}
+    </ul>
+
     <p class="shop-help">Questions about a painting? Email me at <a href="mailto:{email}">{email}</a>.</p>
   </main>
 """

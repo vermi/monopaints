@@ -601,20 +601,43 @@ main {
   color: var(--stone);
 }
 
+.shop-sort {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.shop-sort[hidden] {
+  display: none;
+}
+
+.shop-sort select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--pine);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
 /* Paintings hang on one line: bottoms level, captions below. */
 .shop-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3rem 2rem;
   align-items: end;
-  margin: 0;
+  margin: clamp(1.5rem, 4vw, 2.25rem) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.shop-grid--small {
-  grid-template-columns: repeat(3, minmax(0, 17rem));
-  gap: 2.5rem 2rem;
+/* The 6 × 6 in paintings stay smaller than the large canvases. */
+.shop-card--small img {
+  max-width: 17rem;
 }
 
 .shop-card {
@@ -817,11 +840,14 @@ main {
     gap: 0.75rem 1rem;
   }
 
-  .shop-grid,
-  .shop-grid--small {
+  .shop-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem 1.25rem;
     align-items: start;
+  }
+
+  .shop-card--small img {
+    max-width: none;
   }
 
   .product {
