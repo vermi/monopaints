@@ -10,6 +10,8 @@
     const count = dialog.querySelector(".lightbox-count");
     let current = 0;
 
+    dialog.querySelector(".lightbox-steps").hidden = triggers.length < 2;
+
     function show(index) {
       current = (index + triggers.length) % triggers.length;
       const trigger = triggers[current];

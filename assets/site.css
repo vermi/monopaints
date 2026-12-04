@@ -466,6 +466,10 @@ main {
   gap: 0.5rem;
 }
 
+.lightbox-steps[hidden] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .lightbox[open] {
     animation: arrive 0.25s ease-out;
@@ -584,6 +588,151 @@ main {
   color: var(--stone);
 }
 
+/* ---------- Shop ---------- */
+
+.shop-lede {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  color: var(--stone);
+}
+
+.shop-help {
+  margin-top: clamp(3rem, 8vw, 5rem);
+  color: var(--stone);
+}
+
+/* Paintings hang on one line: bottoms level, captions below. */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 2rem;
+  align-items: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shop-grid--small {
+  grid-template-columns: repeat(3, minmax(0, 17rem));
+  gap: 2.5rem 2rem;
+}
+
+.shop-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.shop-card img {
+  width: 100%;
+}
+
+.shop-card .caption {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+.shop-card:hover .title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.price {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sold {
+  color: var(--stone);
+  font-weight: 600;
+}
+
+.crumb {
+  font-size: var(--step--1);
+}
+
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: end;
+  margin-top: 1.5rem;
+}
+
+.product-media img {
+  width: auto;
+  max-height: min(78vh, 56rem);
+}
+
+/* The 6 × 6 in paintings stay small here too. */
+.product--small .product-media img {
+  max-height: 26rem;
+}
+
+.product-series {
+  color: var(--stone);
+  font-size: var(--step--1);
+}
+
+.product-title {
+  margin-top: 0.25rem;
+  font-family: var(--serif);
+  font-size: var(--step-3);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.product-facts {
+  margin-top: 0.75rem;
+  color: var(--stone);
+}
+
+.product-note {
+  margin-top: 0.5rem;
+  color: var(--pine);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.product-price {
+  margin-top: 1.5rem;
+  font-size: var(--step-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.buy {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 2px;
+  background: var(--pine);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.buy:hover {
+  background: var(--ink);
+}
+
+.product-small {
+  margin-top: 1rem;
+  color: var(--stone);
+  font-size: var(--step--1);
+}
+
+.test-banner {
+  padding: 0.5rem var(--gutter);
+  background: #7a1f1f;
+  color: #fff;
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-align: center;
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 52rem) {
@@ -651,5 +800,22 @@ main {
   .resume dl {
     grid-template-columns: 6.5rem minmax(0, 1fr);
     gap: 0.75rem 1rem;
+  }
+
+  .shop-grid,
+  .shop-grid--small {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+    align-items: start;
+  }
+
+  .product {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .product-media img,
+  .product--small .product-media img {
+    max-height: none;
   }
 }
