@@ -38,23 +38,23 @@
     </nav>
   </header>
 
-  <main class="page" id="main">
+  <main class="page page--product" id="main">
     <p class="crumb"><a href="/shop/">Shop</a></p>
     <div class="product">
-      <ul class="works product-media">
+      <ul class="works product-wall" style="--long: 0.715; --ratio: 1.333">
         <li>
           <button class="zoom" type="button" data-full="/assets/works/after-work-1600.jpg">
             <span class="visually-hidden">View larger: </span>
             <img src="/assets/works/after-work-1600.jpg"
                  srcset="/assets/works/after-work-800.jpg 800w, /assets/works/after-work-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 100vw, 60vw" width="1600" height="1200"
+                 sizes="(max-width: 52rem) 90vw, 45vw" width="1600" height="1200"
                  alt="After Work: a yellow excavator and a pile of rubble on a demolition site, with orange and green brick buildings behind it under a gray sky.">
           </button>
           <p class="caption" hidden><span class="title">After Work</span>, 2026<br>Oil on canvas, 11 × 14 in</p>
         </li>
       </ul>
       <div class="product-info">
-        <p class="product-series">Cityscapes</p>
+        <p class="product-series">From the series <a href="/portfolio/cityscapes/">Cityscapes</a></p>
         <h1 class="product-title">After Work</h1>
         <p class="product-facts">2026<br>Oil on canvas<br>11 × 14 in<br>Traditional profile, ⅞ in deep</p>
         <p class="product-price">$500</p>
@@ -63,6 +63,57 @@
         <p class="product-small">Questions? Email me at <a href="mailto:mono@monopaints.com">mono@monopaints.com</a>.</p>
       </div>
     </div>
+
+    <section class="more-works" aria-labelledby="more-works">
+      <h2 id="more-works">More from <a href="/portfolio/cityscapes/">Cityscapes</a></h2>
+      <ul class="shop-grid">
+            <li data-index="0" data-rank="0" data-price="500" data-series="Cityscapes">
+              <a class="shop-card" href="/shop/autumn/">
+                <span class="shop-wall" style="--long: 0.715; --ratio: 1.301">
+                  <img src="/assets/works/autumn-800.jpg"
+                       srcset="/assets/works/autumn-800.jpg 800w, /assets/works/autumn-1600.jpg 1600w"
+                       sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="615" loading="lazy" alt="">
+                </span>
+                <span class="caption">
+                  <span class="title">Autumn</span>, 2026<br>
+                  Oil on canvas, 11 × 14 in<br>
+                  Cityscapes<br>
+                  <span class="price">$500</span>
+                </span>
+              </a>
+            </li>
+            <li data-index="1" data-rank="0" data-price="500" data-series="Cityscapes">
+              <a class="shop-card" href="/shop/heading-back-home/">
+                <span class="shop-wall" style="--long: 0.715; --ratio: 1.297">
+                  <img src="/assets/works/heading-back-home-800.jpg"
+                       srcset="/assets/works/heading-back-home-800.jpg 800w, /assets/works/heading-back-home-1600.jpg 1600w"
+                       sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="617" loading="lazy" alt="">
+                </span>
+                <span class="caption">
+                  <span class="title">Heading Back Home</span>, 2026<br>
+                  Oil on canvas, 11 × 14 in<br>
+                  Cityscapes<br>
+                  <span class="price">$500</span>
+                </span>
+              </a>
+            </li>
+            <li data-index="2" data-rank="0" data-price="500" data-series="Cityscapes">
+              <a class="shop-card" href="/shop/jupiter/">
+                <span class="shop-wall" style="--long: 0.715; --ratio: 0.784">
+                  <img src="/assets/works/jupiter-800.jpg"
+                       srcset="/assets/works/jupiter-800.jpg 627w, /assets/works/jupiter-1600.jpg 1254w"
+                       sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="627" height="800" loading="lazy" alt="">
+                </span>
+                <span class="caption">
+                  <span class="title">Jupiter</span>, 2026<br>
+                  Oil on canvas, 14 × 11 in<br>
+                  Cityscapes<br>
+                  <span class="price">$500</span>
+                </span>
+              </a>
+            </li>
+      </ul>
+    </section>
   </main>
 
   <dialog class="lightbox" aria-label="Painting viewer">

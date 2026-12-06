@@ -88,6 +88,20 @@ def from_series(data, work):
     return f" From the series {title}." if title else ""
 
 
+def wall_style(work, slug):
+    """CSS variables that size a painting on its wall: --long, the canvas's long side as
+    a share of the wall's height (6 in is 0.66, 48 in 0.95, so bigger canvases hang
+    bigger without the small ones looking lost), and --ratio, the photo's width / height."""
+    w, h = image_size(slug, 800)
+    long_side = max(float(work["height_in"]), float(work["width_in"]))
+    return f"--long: {0.62 + 0.0068 * long_side:.3f}; --ratio: {w / h:.3f}"
+
+
+def series_slug(work):
+    """The series' page is /portfolio/<series id>/."""
+    return work.get("series") or ""
+
+
 def image_size(slug, width):
     with Image.open(os.path.join(WORKS_DIR, f"{slug}-{width}.jpg")) as im:
         return im.size
@@ -191,13 +205,14 @@ def card(data, work, index):
     series = series_title(data, work)
     series_line = f"\n              {e(series)}<br>" if series else ""
     w, h = image_size(slug, 800)
-    small = " shop-card--small" if work["height_in"] <= 8 and work["width_in"] <= 8 else ""
     # The data attributes are what the sort menu in site.js orders by.
     return f"""        <li data-index="{index}" data-rank="{LISTED.index(work["status"])}" data-price="{work["price_usd"]}" data-series="{e(series)}">
-          <a class="shop-card{small}" href="/shop/{slug}/">
-            <img src="/assets/works/{slug}-800.jpg"
-                 srcset="{srcset(slug)}"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="{w}" height="{h}" loading="lazy" alt="">
+          <a class="shop-card" href="/shop/{slug}/">
+            <span class="shop-wall" style="{wall_style(work, slug)}">
+              <img src="/assets/works/{slug}-800.jpg"
+                   srcset="{srcset(slug)}"
+                   sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="{w}" height="{h}" loading="lazy" alt="">
+            </span>
             <span class="caption">
               <span class="title">{e(work["title"])}</span>, {work["year"]}<br>
               {e(settings["medium"])}, {size(work)}<br>{series_line}
@@ -213,29 +228,34 @@ def shop_index(data, test):
     # Default order, also what visitors without JavaScript get: paintings that can be
     # bought first, then "available soon", then sold. Within each, the order in the data.
     indexed = sorted(enumerate(listed), key=lambda pair: (LISTED.index(pair[1]["status"]), pair[0]))
-    cards = "\n".join(card(data, work, index) for index, work in indexed)
+    cards = "\n".join(indent(card(data, work, index)) for index, work in indexed)
     email = settings["email"]
     description = "Original oil paintings by Mono Munkhjargal for sale. There is only one of each."
     body = f"""
-  <main class="page" id="main">
-    <h1 class="page-title">Shop</h1>
-    <p class="shop-lede">Original oil paintings for sale. There is only one of each.</p>
+  <main id="main">
+    <div class="title-wall">
+      <h1 class="wall-title">Shop</h1>
+      <div class="title-wall-text">
+        <p class="wall-lede">Original oil paintings for sale. There is only one of each.</p>
+        <p class="shop-sort" hidden>
+          <label for="shop-sort">Sort by</label>
+          <select id="shop-sort">
+            <option value="availability">Available first</option>
+            <option value="price-asc">Price, low to high</option>
+            <option value="price-desc">Price, high to low</option>
+            <option value="series">Series</option>
+          </select>
+        </p>
+      </div>
+    </div>
 
-    <p class="shop-sort" hidden>
-      <label for="shop-sort">Sort by</label>
-      <select id="shop-sort">
-        <option value="availability">Available first</option>
-        <option value="price-asc">Price, low to high</option>
-        <option value="price-desc">Price, high to low</option>
-        <option value="series">Series</option>
-      </select>
-    </p>
-
-    <ul class="shop-grid" id="shop-list">
+    <div class="page">
+      <ul class="shop-grid" id="shop-list">
 {cards}
-    </ul>
+      </ul>
 
-    <p class="shop-help">Questions about a painting? Email me at <a href="mailto:{email}">{email}</a>.</p>
+      <p class="shop-help">Questions about a painting? Email me at <a href="mailto:{email}">{email}</a>.</p>
+    </div>
   </main>
 """
     return head(settings, "Shop | Mono Munkhjargal", description, "/shop/") + header(test) + body + footer(settings)
@@ -288,8 +308,8 @@ def product_page(data, work, links, test):
     )
 
     deep = f"<br>{e(profile(work))}" if profile(work) else ""
-    series_line = f'\n        <p class="product-series">{e(series)}</p>' if series else ""
-    small = " product--small" if work["height_in"] <= 8 and work["width_in"] <= 8 else ""
+    series_line = (f'\n        <p class="product-series">From the series <a href="/portfolio/{series_slug(work)}/">{e(series)}</a></p>'
+                   if series else "")
     note = f'\n        <p class="product-note">{e(work["note"])}</p>' if work.get("note") else ""
     shipping = f" {e(settings['shipping_note'])}" if settings.get("shipping_note") else ""
     if sold:
@@ -312,16 +332,16 @@ def product_page(data, work, links, test):
         <p class="product-small">This is the original painting, and there is only one. To buy it, email me at <a href="mailto:{email}?subject={subject}">{email}</a>.{shipping}</p>"""
 
     body = f"""
-  <main class="page" id="main">
+  <main class="page page--product" id="main">
     <p class="crumb"><a href="/shop/">Shop</a></p>
-    <div class="product{small}">
-      <ul class="works product-media">
+    <div class="product">
+      <ul class="works product-wall" style="{wall_style(work, slug)}">
         <li>
           <button class="zoom" type="button" data-full="/assets/works/{slug}-1600.jpg">
             <span class="visually-hidden">View larger: </span>
             <img src="/assets/works/{slug}-1600.jpg"
                  srcset="{srcset(slug)}"
-                 sizes="(max-width: 52rem) 100vw, 60vw" width="{w}" height="{h}"
+                 sizes="(max-width: 52rem) 90vw, 45vw" width="{w}" height="{h}"
                  alt="{e(work["alt"])}">
           </button>
           <p class="caption" hidden><span class="title">{e(title)}</span>, {work["year"]}<br>{e(settings["medium"])}, {size(work)}</p>
@@ -333,19 +353,49 @@ def product_page(data, work, links, test):
 {buy}
       </div>
     </div>
-  </main>
+{more_works(data, work)}  </main>
 """
     page_title = f"{title} | Mono Munkhjargal"
     return head(settings, page_title, description, path, image=image, extra=extra) + header(test) + body + footer(settings, lightbox=True)
 
 
+def indent(text, by="  "):
+    return "".join(by + line if line.strip() else line for line in text.splitlines(True))
+
+
+def more_works(data, work):
+    """Up to three other paintings from the same series (or, for a painting outside a
+    series, other paintings outside one), ones that can be bought first."""
+    listed = [w for w in data["works"] if w["status"] in LISTED and w["slug"] != work["slug"]]
+    same = [w for w in listed if w.get("series") == work.get("series")]
+    if not same:
+        return ""
+    same.sort(key=lambda w: LISTED.index(w["status"]))
+    cards = "\n".join(indent(card(data, w, i), "    ") for i, w in enumerate(same[:3]))
+    series = series_title(data, work)
+    heading = (f'More from <a href="/portfolio/{series_slug(work)}/">{e(series)}</a>' if series
+               else "More paintings")
+    return f"""
+    <section class="more-works" aria-labelledby="more-works">
+      <h2 id="more-works">{heading}</h2>
+      <ul class="shop-grid">
+{cards}
+      </ul>
+    </section>
+"""
+
+
 def thanks_page(data, test):
     settings = data["settings"]
     body = """
-  <main class="page" id="main">
-    <h1 class="page-title">Thank you</h1>
-    <p class="contact-lede">Your payment went through, and Stripe has emailed you a receipt. I will email you soon about shipping.</p>
-    <p class="contact-where"><a href="/shop/">Back to the shop</a></p>
+  <main class="wall-only" id="main">
+    <div class="title-wall">
+      <h1 class="wall-title">Thank you</h1>
+      <div class="title-wall-text">
+        <p class="wall-lede">Your payment went through, and Stripe has emailed you a receipt. I will email you soon about shipping.</p>
+        <p class="wall-facts"><a href="/shop/">Back to the shop</a></p>
+      </div>
+    </div>
   </main>
 """
     return head(settings, "Thank you | Mono Munkhjargal", "Your order is confirmed.", "/shop/thanks/", index=False) + header(test) + body + footer(settings)

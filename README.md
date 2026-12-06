@@ -13,7 +13,11 @@ Website for Altanzul “Mono” Munkhjargal, oil painter. Plain HTML and CSS, se
 | Contact | `contact/index.html` |
 | Shop and one page per painting | `shop/` (generated, do not edit by hand) |
 
-Styles are in `assets/site.css`; the portfolio viewer and copy-email button are in `assets/site.js`.
+Styles are in `assets/site.css`; the portfolio viewer, the shop's sort menu and the copy-email button are in `assets/site.js`.
+
+### Layout
+
+Every page except the home page has the same frame: the sage header, then a sage "title wall" (`<div class="title-wall">`) with the page's name in large type (`wall-title`, or `series-title` on a series page) and, beside it, a few words (`wall-lede`) and a short line of facts (`wall-facts`). The content follows in `<div class="page">` on the plaster background, then the footer, which stays at the bottom of the window on short pages. The type grows a little on large screens.
 
 ## Preview locally
 
@@ -31,7 +35,7 @@ Then open http://localhost:8765.
 
 ## Portfolio pages
 
-`portfolio/index.html` lists the series: one painting, a short description and a link for each. Each series has its own page at `portfolio/<series>/index.html` with all of its paintings. A series page opens on a sage "title wall" (the series title, its description, and a line such as "5 oil paintings, 2025–2026" to update when paintings are added), then the paintings, then a link to the next series.
+`portfolio/index.html` lists the series: one painting, a short description and a link for each. Each series has its own page at `portfolio/<series>/index.html` with all of its paintings. A series page opens on the title wall (the series title, its description, and a line such as "5 oil paintings, 2025–2026" to update when paintings are added), then the paintings, then a link to the next series.
 
 - **Faded Memory** hangs one large painting per row, centered. Each `<li>` has `style="--ratio: …"`, the photo's width divided by its height, so the painting can be sized by height. Two upright paintings in a row get `class="upright"` and hang side by side as a pair; their `--height` is the canvas height in inches, so they show at their real relative size.
 - **Small Moments** hangs the 6 × 6 in paintings small, three to a row.
@@ -42,6 +46,8 @@ To add a series, copy one of the series folders, change the title, description a
 ## Shop
 
 The shop is built from `data/shop.json`. Each painting has a title, size, `series` (the id of one of the series listed at the top of the file, or `null` for a painting that is not in a series), canvas `profile` and `depth_in` (for example `"Gallery"` and `"1 1/2"`), `price_usd`, a `status` (`available`; `soon`, which shows the price with "Available soon" and no buy button; `sold`; or `hidden` to leave it out of the shop) and `checkout` (`true` for a Stripe buy button, `false` for an "Email to buy" button).
+
+Each painting in the shop hangs on a wall of the same size, sized by its canvas (bigger canvases hang bigger); its own page shows it on a larger wall the same way, with up to three more paintings from its series below. The sizing comes from `wall_style()` in `tools/build_shop.py`.
 
 The shop page lists paintings that can be bought first, then "available soon", then sold. Visitors can re-sort by price or series with the "Sort by" menu (`assets/site.js`).
 

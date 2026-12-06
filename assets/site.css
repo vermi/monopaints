@@ -1,7 +1,13 @@
-/* Mono Munkhjargal — site styles */
+/* Mono Munkhjargal — site styles
+
+   The site is laid out like a gallery visit. Every page opens on a sage "entrance
+   wall" that carries the page's name; the paintings hang on the plaster wall after
+   it, with room around them and the shadow a canvas casts. Small walls of deeper
+   plaster hold one painting each in the shop, sized by the canvas's real size. */
 
 :root {
   --plaster: #eef1ec;
+  --alcove: #e2e7df;
   --sage: #c7eac1;
   --pine: #2f4a3a;
   --ink: #1d2420;
@@ -12,15 +18,15 @@
   --sans: "Figtree", "Avenir Next", "Segoe UI", sans-serif;
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
 
-  --step--1: 0.875rem;
+  --step--1: 0.9rem;
   --step-0: 1.0625rem;
   --step-1: 1.3125rem;
   --step-2: 1.625rem;
   --step-3: 2.0625rem;
   --step-4: 2.5625rem;
 
-  --gutter: clamp(1rem, 4vw, 3rem);
-  --max: 76rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --max: 90rem;
 
   /* Left and right padding that lines full-width bands up with the page column. */
   --edge: max(var(--gutter), calc(50% - var(--max) / 2 + var(--gutter)));
@@ -36,12 +42,20 @@
   box-sizing: border-box;
 }
 
+/* Type grows a little on large screens, so a laptop or desktop is not left with a
+   small page in a big window. */
 html {
+  font-size: clamp(100%, 0.4rem + 0.67vw, 112.5%);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
+/* The footer stays at the bottom of the window on short pages. */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
   background: var(--plaster);
   color: var(--ink);
@@ -49,6 +63,11 @@ body {
   font-size: var(--step-0);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+main {
+  display: block;
+  flex: 1 0 auto;
 }
 
 img {
@@ -116,7 +135,7 @@ p {
   mask: url("/assets/mono-wordmark.svg") center / contain no-repeat;
 }
 
-/* ---------- Header and footer (inner pages) ---------- */
+/* ---------- Header, entrance wall, page body, footer ---------- */
 
 .site-header {
   display: flex;
@@ -124,9 +143,10 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 1rem 2rem;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 1.5rem var(--gutter);
+  padding: 1.5rem var(--edge);
+  background: var(--sage);
+  /* Covers the hairline seam a browser can leave between two bands of one color. */
+  box-shadow: 0 1px 0 var(--sage);
 }
 
 .site-header .home-link {
@@ -134,13 +154,13 @@ p {
 }
 
 .site-header .wordmark {
-  width: 6.5rem;
+  width: 7rem;
 }
 
 .site-nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.75rem;
+  gap: 0.25rem 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -160,27 +180,78 @@ p {
   text-underline-offset: 0.35em;
 }
 
-main {
-  display: block;
+/* The entrance wall: the page's name set large on the sage wall, with a few words
+   beside it. */
+.title-wall {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  padding: clamp(2rem, 5vw, 4.5rem) var(--edge) clamp(3rem, 6vw, 5rem);
+  background: var(--sage);
+  color: var(--pine);
+}
+
+.title-wall .crumb {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(0.5rem, 3vw, 2.5rem);
+}
+
+.wall-title,
+.series-title {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.series-title {
+  font-size: clamp(3.25rem, 8.5vw, 7rem);
+  font-style: italic;
+}
+
+.title-wall-text {
+  max-width: 30rem;
+  padding-bottom: 0.4rem;
+}
+
+.wall-lede {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.wall-facts {
+  margin-top: 1rem;
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+/* Pages that are only a message (thank you, not found): the wall fills the room. */
+.wall-only {
+  display: flex;
+  flex-direction: column;
+}
+
+.wall-only .title-wall {
+  flex: 1 0 auto;
+  align-content: center;
 }
 
 .page {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) clamp(3rem, 8vw, 6rem);
+  padding: clamp(3.5rem, 8vw, 6.5rem) var(--edge) clamp(4rem, 9vw, 7rem);
 }
 
-.page-title {
-  font-family: var(--serif);
-  font-size: clamp(2.5rem, 5vw, 3.75rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+.crumb {
+  font-size: var(--step--1);
 }
 
 .site-footer {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem 2rem;
   margin: 0 var(--edge);
@@ -194,6 +265,7 @@ main {
 
 .home {
   display: grid;
+  flex: 1 0 auto;
   grid-template-columns: minmax(17rem, 30%) 1fr;
   min-height: 100vh;
   min-height: 100svh;
@@ -288,7 +360,7 @@ main {
   }
 }
 
-/* ---------- Captions (shared) ---------- */
+/* ---------- Captions (wall labels) ---------- */
 
 .caption {
   color: var(--stone);
@@ -318,7 +390,7 @@ main {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
-  margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -333,7 +405,7 @@ main {
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
-  background: var(--wall, var(--sage));
+  background: var(--sage);
 }
 
 .series-wall img {
@@ -386,62 +458,6 @@ main {
   max-width: 32rem;
   margin-top: 0.5rem;
   color: var(--stone);
-}
-
-/* A series page opens like an exhibition: the title on a painted wall, then the
-   paintings hung on the plain wall after it. The header shares the painted wall. */
-.series-page .site-header {
-  max-width: none;
-  padding-inline: var(--edge);
-  background: var(--sage);
-  /* Covers the hairline seam a browser can leave between two bands of one color. */
-  box-shadow: 0 1px 0 var(--sage);
-}
-
-.title-wall {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 0 clamp(2rem, 6vw, 6rem);
-  align-items: end;
-  padding: clamp(1.5rem, 4vw, 3rem) var(--edge) clamp(3rem, 7vw, 5.5rem);
-  background: var(--sage);
-  color: var(--pine);
-}
-
-.title-wall .crumb {
-  grid-column: 1 / -1;
-  margin-bottom: clamp(2.5rem, 7vw, 5rem);
-}
-
-.series-title {
-  font-family: var(--serif);
-  font-size: clamp(3.25rem, 8.5vw, 7rem);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.025em;
-}
-
-.title-wall-text {
-  max-width: 30rem;
-  padding-bottom: 0.4rem;
-}
-
-.series-blurb {
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: var(--step-1);
-  line-height: 1.45;
-}
-
-.series-facts {
-  margin-top: 1rem;
-  font-size: var(--step--1);
-  font-weight: 500;
-}
-
-.series-page .page {
-  padding-top: clamp(3.5rem, 9vw, 7rem);
 }
 
 /* The way out of a series: the next one, with its painting on its own small wall. */
@@ -500,6 +516,8 @@ main {
   width: 54%;
 }
 
+/* ---------- Paintings on a series page ---------- */
+
 .works {
   margin: 0;
   padding: 0;
@@ -556,31 +574,36 @@ main {
   justify-self: start;
 }
 
-/* Small Moments: 6 x 6 in paintings, kept small on purpose, with plenty of wall
+/* Small Moments: 6 × 6 in paintings, kept small on purpose, with plenty of wall
    around them. */
 .works--small {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 15rem));
   justify-content: center;
   gap: clamp(3rem, 6vw, 4.5rem) clamp(2rem, 6vw, 5rem);
+  align-items: end;
 }
 
 .works--small img {
   box-shadow: var(--hang-small);
 }
 
-/* Cityscapes: 11 x 14 in paintings in rows of three, bottoms level, captions below.
+/* Cityscapes: 11 × 14 in paintings in rows of three, bottoms level, captions below.
    An upright canvas is narrower than one on its side, so every painting is shown at
    the same scale; it is centered in its column with its caption under its left edge. */
 .works--mid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 20rem));
+  grid-template-columns: repeat(3, minmax(0, 23rem));
   justify-content: center;
   gap: clamp(3.5rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3.5rem);
   align-items: end;
 }
 
+/* Each painting takes two rows of the grid, one for the painting and one for its
+   label, so a painting that is a little shorter, or a label that runs to two lines,
+   does not move its neighbors off the line. */
 @supports (grid-template-rows: subgrid) {
+  .works--small > li,
   .works--mid > li {
     display: grid;
     grid-row: span 2;
@@ -588,6 +611,7 @@ main {
     row-gap: 0;
   }
 
+  .works--small .zoom,
   .works--mid .zoom {
     align-self: end;
   }
@@ -651,6 +675,7 @@ main {
   width: auto;
   max-height: 100%;
   object-fit: contain;
+  box-shadow: none;
 }
 
 .lightbox-foot {
@@ -711,30 +736,31 @@ main {
 
 /* ---------- Statement and about ---------- */
 
+/* Reading column on the left, one painting hung beside it. */
 .text-and-image {
   display: grid;
-  grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
-  gap: clamp(2rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 38rem) minmax(0, 1fr);
+  gap: clamp(3rem, 7vw, 8rem);
   align-items: start;
 }
 
 .text-and-image aside {
   position: sticky;
-  top: 2rem;
+  top: 2.5rem;
+  justify-self: center;
 }
 
 .text-and-image aside img {
   width: auto;
-  max-height: 80vh;
+  max-height: min(78vh, 46rem);
   box-shadow: var(--hang);
 }
 
 .text-and-image aside .caption {
-  margin-top: 0.75rem;
+  margin-top: 1rem;
 }
 
 .prose {
-  margin-top: 2rem;
   font-family: var(--serif);
   font-size: var(--step-1);
   line-height: 1.6;
@@ -744,30 +770,45 @@ main {
   margin-top: 1.1em;
 }
 
+/* The opening paragraph of a long text is set a size up. */
+.prose--lead > p:first-child {
+  font-size: var(--step-2);
+  line-height: 1.45;
+}
+
+/* Résumé: one column per heading on a wide screen, like a printed CV. */
 .resume {
-  margin-top: clamp(3rem, 8vw, 5rem);
-  max-width: 44rem;
+  margin-top: clamp(4rem, 9vw, 7rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--rule);
 }
 
 .resume h2 {
   font-family: var(--serif);
-  font-size: var(--step-3);
+  font-size: var(--step-4);
   font-weight: 400;
 }
 
+.resume-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem clamp(2rem, 4vw, 4rem);
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
 .resume h3 {
-  margin-top: 2.25rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--rule);
+  color: var(--pine);
   font-size: var(--step-0);
   font-weight: 600;
 }
 
 .resume dl {
   display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
-  gap: 0.75rem 1.5rem;
-  margin: 1rem 0 0;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  margin: 1.25rem 0 0;
 }
 
 .resume dt {
@@ -786,16 +827,11 @@ main {
 
 /* ---------- Contact ---------- */
 
-.contact-lede {
-  margin-top: 2rem;
-  max-width: 30rem;
-}
-
 .contact-email {
   display: inline-block;
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   font-family: var(--serif);
-  font-size: clamp(1.75rem, 5vw, var(--step-4));
+  font-size: clamp(1.75rem, 3.6vw, var(--step-4));
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -814,32 +850,32 @@ main {
 }
 
 .copy-email:hover {
-  background: var(--sage);
+  background: var(--plaster);
 }
 
-.contact-where {
-  margin-top: 2.5rem;
-  color: var(--stone);
+/* One small painting hung in the middle of the wall. */
+.single-work {
+  width: min(100%, 22rem);
+  margin: 0 auto;
+}
+
+.single-work img {
+  width: 100%;
+  box-shadow: var(--hang-small);
+}
+
+.single-work .caption {
+  margin-top: 1rem;
 }
 
 /* ---------- Shop ---------- */
-
-.shop-lede {
-  margin-top: 1.25rem;
-  max-width: 34rem;
-  color: var(--stone);
-}
-
-.shop-help {
-  margin-top: clamp(3rem, 8vw, 5rem);
-  color: var(--stone);
-}
 
 .shop-sort {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
+  color: var(--ink);
   font-size: var(--step--1);
   font-weight: 500;
 }
@@ -858,13 +894,20 @@ main {
   cursor: pointer;
 }
 
-/* Paintings hang on one line: bottoms level, captions below. */
+.shop-help {
+  margin-top: clamp(3.5rem, 8vw, 5.5rem);
+  color: var(--stone);
+}
+
+/* Every painting hangs on a wall of the same size, so the rows stay even; on it the
+   painting is sized by its canvas, so a 6 × 6 in painting is smaller than a 48 × 36 in
+   one. --long is the canvas's long side as a share of the
+   wall's height and --ratio the photo's width / height (both set by build_shop.py). */
 .shop-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3rem 2rem;
-  align-items: end;
-  margin: clamp(1.5rem, 4vw, 2.25rem) 0 0;
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 2.5vw, 2rem);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -875,35 +918,22 @@ main {
   text-decoration: none;
 }
 
-/* Each card takes two rows of the grid, one for the painting and one for the caption,
-   so a short caption next to a long one does not move its painting off the line. */
-@supports (grid-template-rows: subgrid) {
-  .shop-grid > li,
-  .shop-card {
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-  }
-
-  .shop-card img {
-    align-self: end;
-  }
+.shop-wall {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--alcove);
 }
 
-/* The 6 × 6 in paintings stay smaller than the large canvases. */
-.shop-card--small img {
-  max-width: 17rem;
-}
-
-.shop-card img {
-  width: 100%;
+.shop-wall img {
+  width: calc(var(--long) * 75% * min(1, var(--ratio)));
   box-shadow: var(--hang);
 }
 
 .shop-card .caption {
   display: block;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
 }
 
 .shop-card:hover .title {
@@ -928,27 +958,37 @@ main {
   font-weight: 500;
 }
 
-.crumb {
-  font-size: var(--step--1);
-}
-
+/* A painting's page: the painting on a wall of its own, the facts beside it. */
 .product {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 17rem;
-  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  gap: clamp(2rem, 5vw, 5rem);
   align-items: end;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
-.product-media img {
-  width: auto;
-  max-height: min(78vh, 56rem);
-  box-shadow: var(--hang);
+/* A painting's page starts close under the header, so the painting's whole wall
+   fits in the window. */
+.page--product {
+  padding-top: clamp(1.25rem, 2.5vw, 2rem);
 }
 
-/* The 6 × 6 in paintings stay small here too. */
-.product--small .product-media img {
-  max-height: 26rem;
+.product-wall {
+  --wall: min(calc(100vh - 11rem), 50rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  height: var(--wall);
+  padding: 1.5rem;
+  background: var(--alcove);
+}
+
+.product-wall > li {
+  width: min(100%, calc(var(--long) * (var(--wall) - 3rem) * min(1, var(--ratio))));
+}
+
+.product-wall .caption[hidden] {
+  display: none;
 }
 
 .product-series {
@@ -959,25 +999,26 @@ main {
 .product-title {
   margin-top: 0.25rem;
   font-family: var(--serif);
-  font-size: var(--step-3);
+  font-size: var(--step-4);
   font-style: italic;
   font-weight: 400;
+  line-height: 1.1;
 }
 
 .product-facts {
-  margin-top: 0.75rem;
+  margin-top: 1rem;
   color: var(--stone);
 }
 
 .product-note {
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
   color: var(--pine);
   font-size: var(--step--1);
   font-weight: 500;
 }
 
 .product-price {
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
   font-size: var(--step-2);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -996,7 +1037,7 @@ main {
 .buy {
   display: inline-block;
   margin-top: 1rem;
-  padding: 0.8rem 1.5rem;
+  padding: 0.85rem 1.75rem;
   border-radius: 2px;
   background: var(--pine);
   color: #fff;
@@ -1014,6 +1055,22 @@ main {
   font-size: var(--step--1);
 }
 
+.more-works {
+  margin-top: clamp(5rem, 11vw, 8rem);
+}
+
+.more-works h2 {
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  font-family: var(--serif);
+  font-size: var(--step-3);
+  font-weight: 400;
+}
+
+.more-works h2 a {
+  color: inherit;
+  font-style: italic;
+}
+
 .test-banner {
   padding: 0.5rem var(--gutter);
   background: #7a1f1f;
@@ -1021,6 +1078,15 @@ main {
   font-size: var(--step--1);
   font-weight: 600;
   text-align: center;
+}
+
+/* ---------- Medium screens ---------- */
+
+@media (max-width: 64rem) {
+  .resume-columns {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 38rem;
+  }
 }
 
 /* ---------- Small screens ---------- */
@@ -1058,10 +1124,6 @@ main {
 
   .title-wall {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .title-wall-text {
-    margin-top: 1.5rem;
   }
 
   /* One painting after another, each the full width of the screen. */
@@ -1105,45 +1167,50 @@ main {
   }
 
   .text-and-image {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prose--lead > p:first-child {
+    font-size: var(--step-1);
+    line-height: 1.6;
   }
 
   .text-and-image aside {
     position: static;
+    justify-self: stretch;
   }
 
   .text-and-image aside img {
+    width: 100%;
     max-height: none;
-  }
-
-  .resume dl {
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    gap: 0.75rem 1rem;
   }
 
   .shop-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 1.25rem;
-    align-items: start;
+    gap: 2.5rem 1rem;
   }
 
-  .shop-grid > li,
-  .shop-card {
-    display: block;
-    grid-row: auto;
-  }
-
-  .shop-card--small img {
-    max-width: none;
+  .shop-wall img {
+    box-shadow: var(--hang-small);
   }
 
   .product {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
   }
 
-  .product-media img,
-  .product--small .product-media img {
-    max-height: none;
+  .product-wall {
+    --wall: min(110vw, 34rem);
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .series-next-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  .shop-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

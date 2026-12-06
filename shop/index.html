@@ -35,258 +35,299 @@
     </nav>
   </header>
 
-  <main class="page" id="main">
-    <h1 class="page-title">Shop</h1>
-    <p class="shop-lede">Original oil paintings for sale. There is only one of each.</p>
+  <main id="main">
+    <div class="title-wall">
+      <h1 class="wall-title">Shop</h1>
+      <div class="title-wall-text">
+        <p class="wall-lede">Original oil paintings for sale. There is only one of each.</p>
+        <p class="shop-sort" hidden>
+          <label for="shop-sort">Sort by</label>
+          <select id="shop-sort">
+            <option value="availability">Available first</option>
+            <option value="price-asc">Price, low to high</option>
+            <option value="price-desc">Price, high to low</option>
+            <option value="series">Series</option>
+          </select>
+        </p>
+      </div>
+    </div>
 
-    <p class="shop-sort" hidden>
-      <label for="shop-sort">Sort by</label>
-      <select id="shop-sort">
-        <option value="availability">Available first</option>
-        <option value="price-asc">Price, low to high</option>
-        <option value="price-desc">Price, high to low</option>
-        <option value="series">Series</option>
-      </select>
-    </p>
+    <div class="page">
+      <ul class="shop-grid" id="shop-list">
+          <li data-index="5" data-rank="0" data-price="200" data-series="Small Moments">
+            <a class="shop-card" href="/shop/reach/">
+              <span class="shop-wall" style="--long: 0.661; --ratio: 1.000">
+                <img src="/assets/works/reach-800.jpg"
+                     srcset="/assets/works/reach-800.jpg 800w, /assets/works/reach-1600.jpg 1600w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="800" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Reach</span>, 2026<br>
+                Oil on canvas, 6 × 6 in<br>
+                Small Moments<br>
+                <span class="price">$200</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="6" data-rank="0" data-price="200" data-series="Small Moments">
+            <a class="shop-card" href="/shop/flow/">
+              <span class="shop-wall" style="--long: 0.661; --ratio: 1.000">
+                <img src="/assets/works/flow-800.jpg"
+                     srcset="/assets/works/flow-800.jpg 800w, /assets/works/flow-1600.jpg 1600w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="800" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Flow</span>, 2026<br>
+                Oil on canvas, 6 × 6 in<br>
+                Small Moments<br>
+                <span class="price">$200</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="7" data-rank="0" data-price="200" data-series="Small Moments">
+            <a class="shop-card" href="/shop/expand/">
+              <span class="shop-wall" style="--long: 0.661; --ratio: 1.000">
+                <img src="/assets/works/expand-800.jpg"
+                     srcset="/assets/works/expand-800.jpg 800w, /assets/works/expand-1600.jpg 1600w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="800" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Expand</span>, 2026<br>
+                Oil on canvas, 6 × 6 in<br>
+                Small Moments<br>
+                <span class="price">$200</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="8" data-rank="0" data-price="200" data-series="Small Moments">
+            <a class="shop-card" href="/shop/climb/">
+              <span class="shop-wall" style="--long: 0.661; --ratio: 1.000">
+                <img src="/assets/works/climb-800.jpg"
+                     srcset="/assets/works/climb-800.jpg 800w, /assets/works/climb-1600.jpg 1600w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="800" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Climb</span>, 2026<br>
+                Oil on canvas, 6 × 6 in<br>
+                Small Moments<br>
+                <span class="price">$200</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="9" data-rank="0" data-price="200" data-series="Small Moments">
+            <a class="shop-card" href="/shop/settle/">
+              <span class="shop-wall" style="--long: 0.661; --ratio: 1.011">
+                <img src="/assets/works/settle-800.jpg"
+                     srcset="/assets/works/settle-800.jpg 800w, /assets/works/settle-1600.jpg 1600w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="791" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Settle</span>, 2026<br>
+                Oil on canvas, 6 × 6 in<br>
+                Small Moments<br>
+                <span class="price">$200</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="10" data-rank="0" data-price="200" data-series="Small Moments">
+            <a class="shop-card" href="/shop/narrow/">
+              <span class="shop-wall" style="--long: 0.661; --ratio: 1.000">
+                <img src="/assets/works/narrow-800.jpg"
+                     srcset="/assets/works/narrow-800.jpg 800w, /assets/works/narrow-1600.jpg 1600w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="800" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Narrow</span>, 2026<br>
+                Oil on canvas, 6 × 6 in<br>
+                Small Moments<br>
+                <span class="price">$200</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="11" data-rank="0" data-price="500" data-series="Cityscapes">
+            <a class="shop-card" href="/shop/after-work/">
+              <span class="shop-wall" style="--long: 0.715; --ratio: 1.333">
+                <img src="/assets/works/after-work-800.jpg"
+                     srcset="/assets/works/after-work-800.jpg 800w, /assets/works/after-work-1600.jpg 1600w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="600" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">After Work</span>, 2026<br>
+                Oil on canvas, 11 × 14 in<br>
+                Cityscapes<br>
+                <span class="price">$500</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="12" data-rank="0" data-price="500" data-series="Cityscapes">
+            <a class="shop-card" href="/shop/autumn/">
+              <span class="shop-wall" style="--long: 0.715; --ratio: 1.301">
+                <img src="/assets/works/autumn-800.jpg"
+                     srcset="/assets/works/autumn-800.jpg 800w, /assets/works/autumn-1600.jpg 1600w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="615" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Autumn</span>, 2026<br>
+                Oil on canvas, 11 × 14 in<br>
+                Cityscapes<br>
+                <span class="price">$500</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="13" data-rank="0" data-price="500" data-series="Cityscapes">
+            <a class="shop-card" href="/shop/heading-back-home/">
+              <span class="shop-wall" style="--long: 0.715; --ratio: 1.297">
+                <img src="/assets/works/heading-back-home-800.jpg"
+                     srcset="/assets/works/heading-back-home-800.jpg 800w, /assets/works/heading-back-home-1600.jpg 1600w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="617" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Heading Back Home</span>, 2026<br>
+                Oil on canvas, 11 × 14 in<br>
+                Cityscapes<br>
+                <span class="price">$500</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="14" data-rank="0" data-price="500" data-series="Cityscapes">
+            <a class="shop-card" href="/shop/jupiter/">
+              <span class="shop-wall" style="--long: 0.715; --ratio: 0.784">
+                <img src="/assets/works/jupiter-800.jpg"
+                     srcset="/assets/works/jupiter-800.jpg 627w, /assets/works/jupiter-1600.jpg 1254w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="627" height="800" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Jupiter</span>, 2026<br>
+                Oil on canvas, 14 × 11 in<br>
+                Cityscapes<br>
+                <span class="price">$500</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="15" data-rank="0" data-price="500" data-series="Cityscapes">
+            <a class="shop-card" href="/shop/our-lady-of-the-holy-family/">
+              <span class="shop-wall" style="--long: 0.715; --ratio: 1.297">
+                <img src="/assets/works/our-lady-of-the-holy-family-800.jpg"
+                     srcset="/assets/works/our-lady-of-the-holy-family-800.jpg 800w, /assets/works/our-lady-of-the-holy-family-1600.jpg 1600w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="617" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Our Lady of the Holy Family</span>, 2026<br>
+                Oil on canvas, 11 × 14 in<br>
+                Cityscapes<br>
+                <span class="price">$500</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="16" data-rank="0" data-price="500" data-series="Cityscapes">
+            <a class="shop-card" href="/shop/sunset/">
+              <span class="shop-wall" style="--long: 0.715; --ratio: 0.774">
+                <img src="/assets/works/sunset-800.jpg"
+                     srcset="/assets/works/sunset-800.jpg 619w, /assets/works/sunset-1600.jpg 1237w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="619" height="800" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Sunset</span>, 2026<br>
+                Oil on canvas, 14 × 11 in<br>
+                Cityscapes<br>
+                <span class="price">$500</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="17" data-rank="0" data-price="500" data-series="Cityscapes">
+            <a class="shop-card" href="/shop/night-lights/">
+              <span class="shop-wall" style="--long: 0.715; --ratio: 0.767">
+                <img src="/assets/works/night-lights-800.jpg"
+                     srcset="/assets/works/night-lights-800.jpg 614w, /assets/works/night-lights-1600.jpg 1228w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="614" height="800" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Night Lights</span>, 2026<br>
+                Oil on canvas, 14 × 11 in<br>
+                Cityscapes<br>
+                <span class="price">$500</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="0" data-rank="1" data-price="1800" data-series="Faded Memory">
+            <a class="shop-card" href="/shop/uncles-old-house/">
+              <span class="shop-wall" style="--long: 0.783; --ratio: 1.327">
+                <img src="/assets/works/uncles-old-house-800.jpg"
+                     srcset="/assets/works/uncles-old-house-800.jpg 800w, /assets/works/uncles-old-house-1600.jpg 1600w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="603" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Uncle’s Old House</span>, 2025<br>
+                Oil on canvas, 18 × 24 in<br>
+                Faded Memory<br>
+                <span class="price">$1,800</span> <span class="soon">· Available soon</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="1" data-rank="1" data-price="2800" data-series="Faded Memory">
+            <a class="shop-card" href="/shop/goojingin-undur/">
+              <span class="shop-wall" style="--long: 0.824; --ratio: 1.276">
+                <img src="/assets/works/goojingin-undur-800.jpg"
+                     srcset="/assets/works/goojingin-undur-800.jpg 800w, /assets/works/goojingin-undur-1600.jpg 1600w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="627" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Goojingin Undur</span>, 2025<br>
+                Oil on canvas, 24 × 30 in<br>
+                Faded Memory<br>
+                <span class="price">$2,800</span> <span class="soon">· Available soon</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="2" data-rank="1" data-price="1800" data-series="Faded Memory">
+            <a class="shop-card" href="/shop/disconnected/">
+              <span class="shop-wall" style="--long: 0.783; --ratio: 1.356">
+                <img src="/assets/works/disconnected-800.jpg"
+                     srcset="/assets/works/disconnected-800.jpg 800w, /assets/works/disconnected-1600.jpg 1600w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="800" height="590" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Disconnected</span>, 2026<br>
+                Oil on canvas, 18 × 24 in<br>
+                Faded Memory<br>
+                <span class="price">$1,800</span> <span class="soon">· Available soon</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="3" data-rank="1" data-price="4800" data-series="Faded Memory">
+            <a class="shop-card" href="/shop/the-way-back/">
+              <span class="shop-wall" style="--long: 0.892; --ratio: 0.746">
+                <img src="/assets/works/the-way-back-800.jpg"
+                     srcset="/assets/works/the-way-back-800.jpg 597w, /assets/works/the-way-back-1600.jpg 1193w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="597" height="800" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">The Way Back</span>, 2026<br>
+                Oil on canvas, 40 × 30 in<br>
+                Faded Memory<br>
+                <span class="price">$4,800</span> <span class="soon">· Available soon</span>
+              </span>
+            </a>
+          </li>
+          <li data-index="4" data-rank="1" data-price="7000" data-series="Faded Memory">
+            <a class="shop-card" href="/shop/palace-grill/">
+              <span class="shop-wall" style="--long: 0.946; --ratio: 0.751">
+                <img src="/assets/works/palace-grill-800.jpg"
+                     srcset="/assets/works/palace-grill-800.jpg 601w, /assets/works/palace-grill-1600.jpg 1202w"
+                     sizes="(max-width: 34rem) 70vw, (max-width: 52rem) 40vw, 20rem" width="601" height="800" loading="lazy" alt="">
+              </span>
+              <span class="caption">
+                <span class="title">Palace Grill</span>, 2026<br>
+                Oil on canvas, 48 × 36 in<br>
+                Faded Memory<br>
+                <span class="price">$7,000</span> <span class="soon">· Available soon</span>
+              </span>
+            </a>
+          </li>
+      </ul>
 
-    <ul class="shop-grid" id="shop-list">
-        <li data-index="5" data-rank="0" data-price="200" data-series="Small Moments">
-          <a class="shop-card shop-card--small" href="/shop/reach/">
-            <img src="/assets/works/reach-800.jpg"
-                 srcset="/assets/works/reach-800.jpg 800w, /assets/works/reach-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="800" height="800" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Reach</span>, 2026<br>
-              Oil on canvas, 6 × 6 in<br>
-              Small Moments<br>
-              <span class="price">$200</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="6" data-rank="0" data-price="200" data-series="Small Moments">
-          <a class="shop-card shop-card--small" href="/shop/flow/">
-            <img src="/assets/works/flow-800.jpg"
-                 srcset="/assets/works/flow-800.jpg 800w, /assets/works/flow-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="800" height="800" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Flow</span>, 2026<br>
-              Oil on canvas, 6 × 6 in<br>
-              Small Moments<br>
-              <span class="price">$200</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="7" data-rank="0" data-price="200" data-series="Small Moments">
-          <a class="shop-card shop-card--small" href="/shop/expand/">
-            <img src="/assets/works/expand-800.jpg"
-                 srcset="/assets/works/expand-800.jpg 800w, /assets/works/expand-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="800" height="800" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Expand</span>, 2026<br>
-              Oil on canvas, 6 × 6 in<br>
-              Small Moments<br>
-              <span class="price">$200</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="8" data-rank="0" data-price="200" data-series="Small Moments">
-          <a class="shop-card shop-card--small" href="/shop/climb/">
-            <img src="/assets/works/climb-800.jpg"
-                 srcset="/assets/works/climb-800.jpg 800w, /assets/works/climb-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="800" height="800" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Climb</span>, 2026<br>
-              Oil on canvas, 6 × 6 in<br>
-              Small Moments<br>
-              <span class="price">$200</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="9" data-rank="0" data-price="200" data-series="Small Moments">
-          <a class="shop-card shop-card--small" href="/shop/settle/">
-            <img src="/assets/works/settle-800.jpg"
-                 srcset="/assets/works/settle-800.jpg 800w, /assets/works/settle-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="800" height="791" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Settle</span>, 2026<br>
-              Oil on canvas, 6 × 6 in<br>
-              Small Moments<br>
-              <span class="price">$200</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="10" data-rank="0" data-price="200" data-series="Small Moments">
-          <a class="shop-card shop-card--small" href="/shop/narrow/">
-            <img src="/assets/works/narrow-800.jpg"
-                 srcset="/assets/works/narrow-800.jpg 800w, /assets/works/narrow-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="800" height="800" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Narrow</span>, 2026<br>
-              Oil on canvas, 6 × 6 in<br>
-              Small Moments<br>
-              <span class="price">$200</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="11" data-rank="0" data-price="500" data-series="Cityscapes">
-          <a class="shop-card" href="/shop/after-work/">
-            <img src="/assets/works/after-work-800.jpg"
-                 srcset="/assets/works/after-work-800.jpg 800w, /assets/works/after-work-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="800" height="600" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">After Work</span>, 2026<br>
-              Oil on canvas, 11 × 14 in<br>
-              Cityscapes<br>
-              <span class="price">$500</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="12" data-rank="0" data-price="500" data-series="Cityscapes">
-          <a class="shop-card" href="/shop/autumn/">
-            <img src="/assets/works/autumn-800.jpg"
-                 srcset="/assets/works/autumn-800.jpg 800w, /assets/works/autumn-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="800" height="615" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Autumn</span>, 2026<br>
-              Oil on canvas, 11 × 14 in<br>
-              Cityscapes<br>
-              <span class="price">$500</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="13" data-rank="0" data-price="500" data-series="Cityscapes">
-          <a class="shop-card" href="/shop/heading-back-home/">
-            <img src="/assets/works/heading-back-home-800.jpg"
-                 srcset="/assets/works/heading-back-home-800.jpg 800w, /assets/works/heading-back-home-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="800" height="617" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Heading Back Home</span>, 2026<br>
-              Oil on canvas, 11 × 14 in<br>
-              Cityscapes<br>
-              <span class="price">$500</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="14" data-rank="0" data-price="500" data-series="Cityscapes">
-          <a class="shop-card" href="/shop/jupiter/">
-            <img src="/assets/works/jupiter-800.jpg"
-                 srcset="/assets/works/jupiter-800.jpg 627w, /assets/works/jupiter-1600.jpg 1254w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="627" height="800" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Jupiter</span>, 2026<br>
-              Oil on canvas, 14 × 11 in<br>
-              Cityscapes<br>
-              <span class="price">$500</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="15" data-rank="0" data-price="500" data-series="Cityscapes">
-          <a class="shop-card" href="/shop/our-lady-of-the-holy-family/">
-            <img src="/assets/works/our-lady-of-the-holy-family-800.jpg"
-                 srcset="/assets/works/our-lady-of-the-holy-family-800.jpg 800w, /assets/works/our-lady-of-the-holy-family-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="800" height="617" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Our Lady of the Holy Family</span>, 2026<br>
-              Oil on canvas, 11 × 14 in<br>
-              Cityscapes<br>
-              <span class="price">$500</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="16" data-rank="0" data-price="500" data-series="Cityscapes">
-          <a class="shop-card" href="/shop/sunset/">
-            <img src="/assets/works/sunset-800.jpg"
-                 srcset="/assets/works/sunset-800.jpg 619w, /assets/works/sunset-1600.jpg 1237w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="619" height="800" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Sunset</span>, 2026<br>
-              Oil on canvas, 14 × 11 in<br>
-              Cityscapes<br>
-              <span class="price">$500</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="17" data-rank="0" data-price="500" data-series="Cityscapes">
-          <a class="shop-card" href="/shop/night-lights/">
-            <img src="/assets/works/night-lights-800.jpg"
-                 srcset="/assets/works/night-lights-800.jpg 614w, /assets/works/night-lights-1600.jpg 1228w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="614" height="800" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Night Lights</span>, 2026<br>
-              Oil on canvas, 14 × 11 in<br>
-              Cityscapes<br>
-              <span class="price">$500</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="0" data-rank="1" data-price="1800" data-series="Faded Memory">
-          <a class="shop-card" href="/shop/uncles-old-house/">
-            <img src="/assets/works/uncles-old-house-800.jpg"
-                 srcset="/assets/works/uncles-old-house-800.jpg 800w, /assets/works/uncles-old-house-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="800" height="603" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Uncle’s Old House</span>, 2025<br>
-              Oil on canvas, 18 × 24 in<br>
-              Faded Memory<br>
-              <span class="price">$1,800</span> <span class="soon">· Available soon</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="1" data-rank="1" data-price="2800" data-series="Faded Memory">
-          <a class="shop-card" href="/shop/goojingin-undur/">
-            <img src="/assets/works/goojingin-undur-800.jpg"
-                 srcset="/assets/works/goojingin-undur-800.jpg 800w, /assets/works/goojingin-undur-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="800" height="627" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Goojingin Undur</span>, 2025<br>
-              Oil on canvas, 24 × 30 in<br>
-              Faded Memory<br>
-              <span class="price">$2,800</span> <span class="soon">· Available soon</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="2" data-rank="1" data-price="1800" data-series="Faded Memory">
-          <a class="shop-card" href="/shop/disconnected/">
-            <img src="/assets/works/disconnected-800.jpg"
-                 srcset="/assets/works/disconnected-800.jpg 800w, /assets/works/disconnected-1600.jpg 1600w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="800" height="590" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Disconnected</span>, 2026<br>
-              Oil on canvas, 18 × 24 in<br>
-              Faded Memory<br>
-              <span class="price">$1,800</span> <span class="soon">· Available soon</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="3" data-rank="1" data-price="4800" data-series="Faded Memory">
-          <a class="shop-card" href="/shop/the-way-back/">
-            <img src="/assets/works/the-way-back-800.jpg"
-                 srcset="/assets/works/the-way-back-800.jpg 597w, /assets/works/the-way-back-1600.jpg 1193w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="597" height="800" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">The Way Back</span>, 2026<br>
-              Oil on canvas, 40 × 30 in<br>
-              Faded Memory<br>
-              <span class="price">$4,800</span> <span class="soon">· Available soon</span>
-            </span>
-          </a>
-        </li>
-        <li data-index="4" data-rank="1" data-price="7000" data-series="Faded Memory">
-          <a class="shop-card" href="/shop/palace-grill/">
-            <img src="/assets/works/palace-grill-800.jpg"
-                 srcset="/assets/works/palace-grill-800.jpg 601w, /assets/works/palace-grill-1600.jpg 1202w"
-                 sizes="(max-width: 52rem) 50vw, 23rem" width="601" height="800" loading="lazy" alt="">
-            <span class="caption">
-              <span class="title">Palace Grill</span>, 2026<br>
-              Oil on canvas, 48 × 36 in<br>
-              Faded Memory<br>
-              <span class="price">$7,000</span> <span class="soon">· Available soon</span>
-            </span>
-          </a>
-        </li>
-    </ul>
-
-    <p class="shop-help">Questions about a painting? Email me at <a href="mailto:mono@monopaints.com">mono@monopaints.com</a>.</p>
+      <p class="shop-help">Questions about a painting? Email me at <a href="mailto:mono@monopaints.com">mono@monopaints.com</a>.</p>
+    </div>
   </main>
 
   <footer class="site-footer">
