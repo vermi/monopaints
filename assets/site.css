@@ -1,9 +1,13 @@
 /* Mono Munkhjargal — site styles
 
-   The site is laid out like a gallery visit. Every page opens on a sage "entrance
-   wall" that carries the page's name; the paintings hang on the plaster wall after
-   it, with room around them and the shadow a canvas casts. Small walls of deeper
-   plaster hold one painting each in the shop, sized by the canvas's real size. */
+   The site is laid out like a gallery visit. Every page opens on a short sage
+   "entrance wall" that carries the page's name; the paintings hang on the plaster
+   wall right after it, with room around them and the shadow a canvas casts. Small
+   walls of deeper plaster hold one painting each in the shop, sized by the canvas's
+   real size.
+
+   The colors are cool, like her paintings, with one warm note the way her paintings
+   have one (the yellow tree in Autumn): ochre marks what can be bought. */
 
 :root {
   --plaster: #eef1ec;
@@ -14,6 +18,9 @@
   --stone: #555d58;
   --rule: #cdd4cc;
   --night: #161b18;
+  /* The warm note: the yellow of the tree in Autumn. */
+  --ochre: #cfa23a;
+  --ochre-deep: #b98c25;
 
   --sans: "Figtree", "Avenir Next", "Segoe UI", sans-serif;
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
@@ -150,7 +157,18 @@ p {
 }
 
 .site-header .home-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
   color: var(--pine);
+  text-decoration: none;
+}
+
+.header-name {
+  padding-top: 0.3rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--step-1);
 }
 
 .site-header .wordmark {
@@ -187,27 +205,27 @@ p {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 1.5rem clamp(2rem, 6vw, 6rem);
   align-items: end;
-  padding: clamp(2rem, 5vw, 4.5rem) var(--edge) clamp(3rem, 6vw, 5rem);
+  padding: clamp(1rem, 2.5vw, 2rem) var(--edge) clamp(1.75rem, 3.5vw, 2.75rem);
   background: var(--sage);
   color: var(--pine);
 }
 
 .title-wall .crumb {
   grid-column: 1 / -1;
-  margin-bottom: clamp(0.5rem, 3vw, 2.5rem);
+  margin-bottom: -0.5rem;
 }
 
 .wall-title,
 .series-title {
   font-family: var(--serif);
-  font-size: clamp(3rem, 7vw, 6rem);
+  font-size: clamp(2.6rem, 5vw, 4.25rem);
   font-weight: 400;
   line-height: 0.95;
   letter-spacing: -0.025em;
 }
 
 .series-title {
-  font-size: clamp(3.25rem, 8.5vw, 7rem);
+  font-size: clamp(2.8rem, 5.5vw, 4.75rem);
   font-style: italic;
 }
 
@@ -241,7 +259,7 @@ p {
 }
 
 .page {
-  padding: clamp(3.5rem, 8vw, 6.5rem) var(--edge) clamp(4rem, 9vw, 7rem);
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--edge) clamp(4rem, 9vw, 7rem);
 }
 
 .crumb {
@@ -380,6 +398,29 @@ p {
   margin-top: 0.35rem;
   color: var(--pine);
   font-weight: 500;
+}
+
+.avail {
+  color: var(--pine);
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.avail--sold {
+  color: var(--stone);
+}
+
+.avail--available::before,
+.price--available::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: var(--ochre);
+  vertical-align: 0.05em;
 }
 
 /* ---------- Portfolio ---------- */
@@ -694,7 +735,8 @@ p {
   color: #fff;
 }
 
-.lightbox .caption .note {
+.lightbox .caption .note,
+.lightbox .caption .avail {
   color: var(--sage);
 }
 
@@ -991,6 +1033,232 @@ p {
   display: none;
 }
 
+/* The painting's page has two views of the same wall: the painting, and the painting
+   drawn at its real size beside a person 5 ft 6 in tall, hung with its center 57 in
+   above the floor. In the drawing everything is measured in inches (--in). Without
+   JavaScript both views show, one under the other. */
+.product-wall[hidden],
+.product-views[hidden] {
+  display: none;
+}
+
+.product-media > .product-wall + .product-wall {
+  margin-top: 1rem;
+}
+
+/* With JavaScript: one wall at a time, and a button for each view down its left side
+   (under it on a phone), so the wall keeps the whole height of the window. */
+.product-media:has(.product-views:not([hidden])) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1rem;
+}
+
+.product-media:has(.product-views:not([hidden])) > .product-wall {
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 0;
+}
+
+.size-wall {
+  position: relative;
+  container-type: inline-size;
+}
+
+.size-note {
+  position: absolute;
+  top: 0.75rem;
+  left: 1rem;
+  color: var(--stone);
+  font-size: var(--step--1);
+}
+
+.size-scene {
+  --in: min(calc((var(--wall) - 4.5rem) / 92), calc(100cqw / var(--span)));
+  position: relative;
+  width: calc(var(--span) * var(--in));
+  height: calc(92 * var(--in));
+  margin-top: 1.5rem;
+  color: var(--pine);
+}
+
+.size-person {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(20 * var(--in));
+  height: calc(66 * var(--in));
+  overflow: visible;
+  fill: rgb(47 74 58 / 0.12);
+  stroke: var(--pine);
+  stroke-width: 1;
+}
+
+.size-person * {
+  vector-effect: non-scaling-stroke;
+}
+
+.size-painting {
+  position: absolute;
+  left: calc(34 * var(--in));
+  bottom: calc((57 - var(--h) / 2) * var(--in));
+  width: calc(var(--w) * var(--in));
+  height: calc(var(--h) * var(--in));
+}
+
+.size-painting img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: var(--hang-small);
+}
+
+.size-floor {
+  position: absolute;
+  left: calc(-4 * var(--in));
+  right: calc(-2 * var(--in));
+  bottom: -8px;
+  height: 8px;
+  border-top: 1.5px solid var(--pine);
+  background: repeating-linear-gradient(-45deg, rgb(47 74 58 / 0.3) 0 1px, transparent 1px 6px);
+}
+
+/* Dimension lines: short extension lines from the canvas, a line with slashed ends,
+   and the size in inches. */
+.dim {
+  position: absolute;
+  font-style: normal;
+  --tick: linear-gradient(to top right, transparent calc(50% - 0.6px), var(--pine) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.6px));
+}
+
+.dim-w {
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 0.25rem);
+  height: 1.1rem;
+  border-inline: 1px solid rgb(47 74 58 / 0.4);
+}
+
+.dim-h {
+  top: 0;
+  bottom: 0;
+  left: calc(100% + 0.25rem);
+  width: 1.1rem;
+  border-block: 1px solid rgb(47 74 58 / 0.4);
+}
+
+.dim::before {
+  content: "";
+  position: absolute;
+}
+
+.dim-w::before {
+  left: -5px;
+  right: -5px;
+  top: calc(0.35rem - 4.5px);
+  height: 9px;
+  background:
+    linear-gradient(var(--pine), var(--pine)) center / 100% 1px no-repeat,
+    var(--tick) 0.5px 0 / 9px 9px no-repeat,
+    var(--tick) calc(100% - 0.5px) 0 / 9px 9px no-repeat;
+}
+
+.dim-h::before {
+  top: -5px;
+  bottom: -5px;
+  left: calc(0.75rem - 4.5px);
+  width: 9px;
+  background:
+    linear-gradient(var(--pine), var(--pine)) center / 1px 100% no-repeat,
+    var(--tick) 0 0.5px / 9px 9px no-repeat,
+    var(--tick) 0 calc(100% - 0.5px) / 9px 9px no-repeat;
+}
+
+.dim b {
+  position: absolute;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dim-w b {
+  left: 50%;
+  bottom: 100%;
+  translate: -50% 0;
+}
+
+.dim-h b {
+  left: calc(0.75rem + 0.45rem);
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.product-views {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+}
+
+.view-button {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--stone);
+  font: inherit;
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+
+.view-thumb {
+  display: grid;
+  place-items: center;
+  width: 4.75rem;
+  height: 4.75rem;
+  background: var(--alcove);
+}
+
+.view-thumb img {
+  max-width: 68%;
+  max-height: 68%;
+  box-shadow: var(--hang-small);
+}
+
+.view-thumb svg {
+  width: 3.75rem;
+  height: 3.75rem;
+}
+
+.view-thumb svg .size-person {
+  fill: rgb(47 74 58 / 0.18);
+  stroke: none;
+}
+
+.view-thumb svg rect {
+  fill: var(--pine);
+}
+
+.view-thumb svg line {
+  stroke: var(--pine);
+  stroke-width: 1.5;
+}
+
+.view-button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.view-button[aria-pressed="true"] .view-thumb {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+}
+
 .product-series {
   color: var(--stone);
   font-size: var(--step--1);
@@ -1039,14 +1307,14 @@ p {
   margin-top: 1rem;
   padding: 0.85rem 1.75rem;
   border-radius: 2px;
-  background: var(--pine);
-  color: #fff;
+  background: var(--ochre);
+  color: var(--ink);
   font-weight: 600;
   text-decoration: none;
 }
 
 .buy:hover {
-  background: var(--ink);
+  background: var(--ochre-deep);
 }
 
 .product-small {
@@ -1202,6 +1470,20 @@ p {
   .product-wall {
     --wall: min(110vw, 34rem);
     margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .product-media:has(.product-views:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-media:has(.product-views:not([hidden])) > .product-wall {
+    grid-column: 1;
+  }
+
+  .product-views {
+    flex-direction: row;
+    grid-row: 2;
+    margin-top: 0.85rem;
   }
 
   .series-next-title {

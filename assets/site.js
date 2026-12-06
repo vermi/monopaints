@@ -1,4 +1,5 @@
-// Full-screen viewer for paintings, the shop's sort menu, and the copy-email button.
+// Full-screen viewer for paintings, the painting/size switch on a painting's page,
+// the shop's sort menu, and the copy-email button.
 
 (function () {
   const dialog = document.querySelector(".lightbox");
@@ -58,6 +59,26 @@
       if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
       touchX = null;
     });
+  }
+
+  // A painting's page: switch between the painting and its size drawing.
+  const media = document.querySelector(".product-media");
+  const views = media && media.querySelector(".product-views");
+  if (views) {
+    const panes = {
+      painting: media.querySelector(".product-wall:not(.size-wall)"),
+      size: media.querySelector(".size-wall"),
+    };
+    const buttons = Array.from(views.querySelectorAll("[data-view]"));
+    const select = (name) => {
+      Object.entries(panes).forEach(([key, pane]) => {
+        pane.hidden = key !== name;
+      });
+      buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.view === name)));
+    };
+    buttons.forEach((button) => button.addEventListener("click", () => select(button.dataset.view)));
+    views.hidden = false;
+    select(location.hash === "#size" ? "size" : "painting");
   }
 
   // Shop: reorder the paintings from the "Sort by" menu.
