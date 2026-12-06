@@ -45,6 +45,7 @@ WORKS = {
     "jupiter": os.path.join(IMPORT, "Jupiter_11x14_2026.jpeg"),
     "our-lady-of-the-holy-family": os.path.join(IMPORT, "Our Lady of the Holy Family_11x14_2026.jpeg"),
     "sunset": os.path.join(IMPORT, "Sunset_11x14_2026.jpeg"),
+    "night-lights": os.path.join(IMPORT, "Night Lights_11x14_2026.jpeg"),
 }
 SIZES = (800, 1600)
 

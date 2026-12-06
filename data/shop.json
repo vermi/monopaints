@@ -287,6 +287,21 @@
       "alt": "Sunset: a park with bare trees, a curving path and a stone urn holding orange flowers.",
       "profile": "Traditional",
       "depth_in": "7/8"
+    },
+    {
+      "slug": "night-lights",
+      "title": "Night Lights",
+      "year": 2026,
+      "height_in": 14,
+      "width_in": 11,
+      "series": null,
+      "price_usd": 500,
+      "status": "available",
+      "checkout": true,
+      "note": "",
+      "alt": "Night Lights: brick buildings along a wet street at dusk, with a lit street lamp, bright shop windows and cars with their headlights on.",
+      "profile": "Traditional",
+      "depth_in": "7/8"
     }
   ]
 }

@@ -133,6 +133,17 @@
         "US"
       ],
       "tax": true
+    },
+    "night-lights": {
+      "link_id": "plink_1UjTY8Be248S9jCniaCQ4U1a",
+      "url": "https://buy.stripe.com/3cI6oG3Sy2f14uA9ILbEA0o",
+      "amount": 50000,
+      "price": "price_1UjTY4Be248S9jCnE7NmRY7U",
+      "shipping_rate": null,
+      "countries": [
+        "US"
+      ],
+      "tax": true
     }
   }
 }
