@@ -30,6 +30,10 @@
     {
       "id": "small-moments",
       "title": "Small Moments"
+    },
+    {
+      "id": "cityscapes",
+      "title": "Cityscapes"
     }
   ],
   "works": [
@@ -204,7 +208,7 @@
       "year": 2026,
       "height_in": 11,
       "width_in": 14,
-      "series": null,
+      "series": "cityscapes",
       "price_usd": 500,
       "status": "available",
       "checkout": true,
@@ -219,7 +223,7 @@
       "year": 2026,
       "height_in": 11,
       "width_in": 14,
-      "series": null,
+      "series": "cityscapes",
       "price_usd": 500,
       "status": "available",
       "checkout": true,
@@ -234,7 +238,7 @@
       "year": 2026,
       "height_in": 11,
       "width_in": 14,
-      "series": null,
+      "series": "cityscapes",
       "price_usd": 500,
       "status": "available",
       "checkout": true,
@@ -249,7 +253,7 @@
       "year": 2026,
       "height_in": 14,
       "width_in": 11,
-      "series": null,
+      "series": "cityscapes",
       "price_usd": 500,
       "status": "available",
       "checkout": true,
@@ -264,7 +268,7 @@
       "year": 2026,
       "height_in": 11,
       "width_in": 14,
-      "series": null,
+      "series": "cityscapes",
       "price_usd": 500,
       "status": "available",
       "checkout": true,
@@ -279,7 +283,7 @@
       "year": 2026,
       "height_in": 14,
       "width_in": 11,
-      "series": null,
+      "series": "cityscapes",
       "price_usd": 500,
       "status": "available",
       "checkout": true,
@@ -294,7 +298,7 @@
       "year": 2026,
       "height_in": 14,
       "width_in": 11,
-      "series": null,
+      "series": "cityscapes",
       "price_usd": 500,
       "status": "available",
       "checkout": true,

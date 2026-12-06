@@ -308,7 +308,7 @@ main {
    words under it. The walls are the same size; the painting on each keeps its scale. */
 .series-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
   margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
   padding: 0;
@@ -338,15 +338,21 @@ main {
   width: 38%;
 }
 
+/* 11 × 14 in paintings sit between the two. */
+.series-card--mid .series-wall img {
+  width: 54%;
+}
+
 .series-card-text {
   margin-top: 1.125rem;
 }
 
 .series-card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0 1rem;
 }
 
 .series-card h2 {
@@ -440,6 +446,49 @@ main {
 
 .works--small .caption {
   margin-top: 0.75rem;
+}
+
+/* Cityscapes: 11 × 14 in paintings in rows of three, bottoms level, captions below.
+   An upright canvas is narrower than one on its side, so every painting is shown at
+   the same scale; it is centered in its column with its caption under its left edge. */
+.works--mid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 2rem;
+  align-items: end;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .works--mid > li {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .works--mid .zoom {
+    align-self: end;
+  }
+}
+
+.works--mid .zoom,
+.works--mid img {
+  width: 100%;
+}
+
+.works--mid .upright .zoom,
+.works--mid .upright .caption {
+  width: 78.6%;
+  margin-inline: auto;
+}
+
+.works--mid .caption {
+  margin-top: 0.75rem;
+}
+
+/* A painting left alone on the last row goes in the middle. */
+.works--mid > li:last-child:nth-child(3n + 1) {
+  grid-column: 2;
 }
 
 /* ---------- Lightbox ---------- */
@@ -901,9 +950,25 @@ main {
     max-height: none;
   }
 
-  .works--small {
+  .works--small,
+  .works--mid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem 1.25rem;
+  }
+
+  .works--mid > li:last-child:nth-child(3n + 1) {
+    grid-column: auto;
+  }
+
+  /* Two narrow columns: upright paintings sit at the left of theirs, and their
+     captions get the whole column so they do not wrap. */
+  .works--mid .upright .zoom {
+    margin-inline: 0;
+  }
+
+  .works--mid .upright .caption {
+    width: auto;
+    margin-inline: 0;
   }
 
   .text-and-image {
