@@ -4,9 +4,10 @@ Usage: python3 tools/build_shop.py [--test]
 
 Writes shop/index.html, one page per painting at shop/<slug>/index.html,
 shop/thanks/index.html and shop/feed.csv (a product feed that Meta's
-Commerce Manager can read for an Instagram shop). It also keeps the
-"Available" / "Available soon" / "Sold" line under each painting on the
-series pages (portfolio/<series>/index.html) in step with the data.
+Commerce Manager can read for an Instagram shop). It also keeps each
+painting's caption on the series pages (portfolio/<series>/index.html) in
+step with the data: its short sentence ("story"), if it has one, and its
+"Available" / "Available soon" / "Sold" line.
 
 Buy buttons use the Stripe payment links recorded in data/stripe-live.json
 by tools/stripe_shop.py. A painting without a link gets an "Email to buy"
@@ -325,12 +326,14 @@ def product_page(data, work, links, test):
     for_sale = work["status"] == "available"
     link = links.get(slug, {}).get("url") if for_sale and work.get("checkout", True) else None
 
+    # The painting's sentence, if it has one, leads the description so link previews show it.
+    lead = f"{work['story']} " if work.get("story") else ""
     if sold:
-        description = f"{facts(work)} Sold."
+        description = f"{lead}{facts(work)} Sold."
     elif soon:
-        description = f"{facts(work)} Available soon."
+        description = f"{lead}{facts(work)} Available soon."
     else:
-        description = f"{facts(work)} {money(work['price_usd'])}."
+        description = f"{lead}{facts(work)} {money(work['price_usd'])}."
     availability = "InStock" if for_sale else ("SoldOut" if sold else "OutOfStock")
 
     offer = {
@@ -359,6 +362,7 @@ def product_page(data, work, links, test):
     deep = f"<br>{e(profile(work))}" if profile(work) else ""
     series_line = (f'\n        <p class="product-series">From the series <a href="/portfolio/{series_slug(work)}/">{e(series)}</a></p>'
                    if series else "")
+    story = f'\n        <p class="product-story">{e(work["story"])}</p>' if work.get("story") else ""
     note = f'\n        <p class="product-note">{e(work["note"])}</p>' if work.get("note") else ""
     shipping = f" {e(settings['shipping_note'])}" if settings.get("shipping_note") else ""
     if sold:
@@ -394,7 +398,7 @@ def product_page(data, work, links, test):
                  sizes="(max-width: 52rem) 90vw, 45vw" width="{w}" height="{h}"
                  alt="{e(work["alt"])}">
           </button>
-          <p class="caption" hidden><span class="title">{e(title)}</span>, {work["year"]}<br>{e(settings["medium"])}, {size(work)}</p>
+          <p class="caption" hidden><span class="title">{e(title)}</span>, {work["year"]}<br>{story_span(work)}{e(settings["medium"])}, {size(work)}</p>
         </li>
       </ul>
 {size_drawing(work)}
@@ -404,7 +408,7 @@ def product_page(data, work, links, test):
       </div>
       </div>
       <div class="product-info">{series_line}
-        <h1 class="product-title">{e(title)}</h1>
+        <h1 class="product-title">{e(title)}</h1>{story}
         <p class="product-facts">{work["year"]}<br>{e(settings["medium"])}<br>{size(work)}{deep}</p>{note}
 {buy}
       </div>
@@ -452,19 +456,31 @@ def availability(work):
     return f'<a class="avail avail--{work["status"]}" href="/shop/{work["slug"]}/">{text}</a>'
 
 
+def story_span(work):
+    """The painting's short sentence for its caption, ending in a line break, or ""."""
+    return f'<span class="story">{e(work["story"])}</span><br>' if work.get("story") else ""
+
+
 AVAIL = re.compile(r'<br><a class="avail[^"]*" href="[^"]*">[^<]*</a>')
+STORY = re.compile(r'<span class="story">[^<]*</span><br>')
 ZOOM_SLUG = re.compile(r'data-full="/assets/works/([a-z0-9-]+)-1600\.jpg"')
 
 
 def update_series_pages(data):
-    """Write each painting's availability under its caption on the series pages."""
+    """Write each painting's sentence (its "story", if it has one) and its availability
+    into its caption on the series pages."""
     by_slug = {w["slug"]: w for w in data["works"]}
 
     def fix(match):
-        block = AVAIL.sub("", match.group(0))
+        block = STORY.sub("", AVAIL.sub("", match.group(0)))
         found = ZOOM_SLUG.search(block)
         work = by_slug.get(found.group(1)) if found else None
-        if work and work["status"] in LISTED:
+        if not work:
+            return block
+        # The sentence goes on the line after the title and year.
+        block = re.sub(r'(<p class="caption">(?:(?!</p>).)*?<br>)', lambda c: c.group(1) + story_span(work),
+                       block, count=1, flags=re.S)
+        if work["status"] in LISTED:
             block = re.sub(r'(<p class="caption">.*?)(</p>)', lambda c: c.group(1) + "<br>" + availability(work) + c.group(2),
                            block, count=1, flags=re.S)
         return block

@@ -43,13 +43,13 @@ Then open http://localhost:8765.
 - **Small Moments** hangs the 6 × 6 in paintings small, three to a row.
 - **Cityscapes** holds paintings that are not part of another series, three to a row. An upright painting gets `class="upright"` on its `<li>`, which shows it narrower so all the canvases are at the same scale; the list is ordered so the upright ones fall in the middle column.
 
-Under each painting's caption on a series page is a link to its page in the shop: "Available", "Available soon" or "Sold". `tools/build_shop.py` writes these lines from `data/shop.json`, so do not edit them by hand; after adding a painting to a series page, run the build to add its line.
+Under each painting's caption on a series page is a link to its page in the shop: "Available", "Available soon" or "Sold". A painting with a `story` in `data/shop.json` (the one-sentence lines Mono wrote for the Small Moments paintings) also gets that sentence under its title. `tools/build_shop.py` writes both from `data/shop.json`, so do not edit them by hand; after adding a painting to a series page, run the build to add them.
 
 To add a series, copy one of the series folders, change the title, description and paintings, add an `<li>` for it in `portfolio/index.html`, and update the "Next series" link at the bottom of the series pages (its title and painting) so they still lead from one to the next.
 
 ## Shop
 
-The shop is built from `data/shop.json`. Each painting has a title, size, `series` (the id of one of the series listed at the top of the file, or `null` for a painting that is not in a series), canvas `profile` and `depth_in` (for example `"Gallery"` and `"1 1/2"`), `price_usd`, a `status` (`available`; `soon`, which shows the price with "Available soon" and no buy button; `sold`; or `hidden` to leave it out of the shop) and `checkout` (`true` for a Stripe buy button, `false` for an "Email to buy" button).
+The shop is built from `data/shop.json`. Each painting has a title, size, `series` (the id of one of the series listed at the top of the file, or `null` for a painting that is not in a series), canvas `profile` and `depth_in` (for example `"Gallery"` and `"1 1/2"`), `price_usd`, a `status` (`available`; `soon`, which shows the price with "Available soon" and no buy button; `sold`; or `hidden` to leave it out of the shop) and `checkout` (`true` for a Stripe buy button, `false` for an "Email to buy" button). Two optional lines of text: `story`, a short sentence by Mono shown under the title on the painting's page and its series page, and `note`, a short fact such as an award, shown in green under the painting's facts.
 
 Each painting in the shop hangs on a wall of the same size, sized by its canvas (bigger canvases hang bigger); its own page shows it on a larger wall the same way, with up to three more paintings from its series below. The sizing comes from `wall_style()` in `tools/build_shop.py`.
 

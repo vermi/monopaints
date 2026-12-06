@@ -123,6 +123,7 @@
       "status": "available",
       "checkout": true,
       "note": "",
+      "story": "A little green reaches beyond the brick for a bigger piece of sky.",
       "alt": "Reach: a roofless ruin of brick walls and empty window frames, with a small green plant growing from the top.",
       "profile": "Museum",
       "depth_in": "2"
@@ -138,6 +139,7 @@
       "status": "available",
       "checkout": true,
       "note": "",
+      "story": "Sometimes you just have to take the waves as they come.",
       "alt": "Flow: a red brick building on a rocky shore, with waves breaking below a gray sky.",
       "profile": "Museum",
       "depth_in": "2"
@@ -153,6 +155,7 @@
       "status": "available",
       "checkout": true,
       "note": "",
+      "story": "Every room’s view is a little bit different.",
       "alt": "Expand: a half-demolished apartment building with a yellow excavator at its base.",
       "profile": "Museum",
       "depth_in": "2"
@@ -168,6 +171,7 @@
       "status": "available",
       "checkout": true,
       "note": "",
+      "story": "If you keep going, you’ll find your home eventually.",
       "alt": "Climb: a dark house covered in climbing green vines, behind a low wall.",
       "profile": "Museum",
       "depth_in": "2"
@@ -183,6 +187,7 @@
       "status": "available",
       "checkout": true,
       "note": "",
+      "story": "Even home sometimes needs a rest.",
       "alt": "Settle: a sagging wooden house with a steep roof under a purple-gray sky.",
       "profile": "Museum",
       "depth_in": "2"
@@ -198,6 +203,7 @@
       "status": "available",
       "checkout": true,
       "note": "",
+      "story": "Sometimes a narrow path leads to a greater reward.",
       "alt": "Narrow: a narrow alley between tall brick walls, with sunlight falling across the pavement.",
       "profile": "Museum",
       "depth_in": "2"
