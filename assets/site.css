@@ -21,6 +21,13 @@
 
   --gutter: clamp(1rem, 4vw, 3rem);
   --max: 76rem;
+
+  /* Left and right padding that lines full-width bands up with the page column. */
+  --edge: max(var(--gutter), calc(50% - var(--max) / 2 + var(--gutter)));
+
+  /* The shadow a canvas casts on the wall it hangs on. */
+  --hang: 0 1px 2px rgb(29 36 32 / 0.18), 0 1.25rem 2rem -1.25rem rgb(29 36 32 / 0.45);
+  --hang-small: 0 1px 2px rgb(29 36 32 / 0.18), 0 0.75rem 1.25rem -0.75rem rgb(29 36 32 / 0.45);
 }
 
 *,
@@ -165,9 +172,10 @@ main {
 
 .page-title {
   font-family: var(--serif);
-  font-size: var(--step-4);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
 }
 
 .site-footer {
@@ -175,9 +183,8 @@ main {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 2rem var(--gutter) 2.5rem;
+  margin: 0 var(--edge);
+  padding: 2rem 0 2.5rem;
   border-top: 1px solid var(--rule);
   color: var(--stone);
   font-size: var(--step--1);
@@ -262,6 +269,7 @@ main {
   width: auto;
   max-height: calc(100vh - 12rem);
   max-height: calc(100svh - 12rem);
+  box-shadow: var(--hang);
 }
 
 .home-work figcaption {
@@ -330,7 +338,7 @@ main {
 
 .series-wall img {
   width: 72%;
-  box-shadow: 0 1px 2px rgb(29 36 32 / 0.2), 0 1.25rem 2rem -1.25rem rgb(29 36 32 / 0.45);
+  box-shadow: var(--hang);
 }
 
 /* A series of 6 × 6 in paintings hangs small, as it does on its own page. */
@@ -380,22 +388,116 @@ main {
   color: var(--stone);
 }
 
-/* A series page: title, a few words, then the paintings. */
+/* A series page opens like an exhibition: the title on a painted wall, then the
+   paintings hung on the plain wall after it. The header shares the painted wall. */
+.series-page .site-header {
+  max-width: none;
+  padding-inline: var(--edge);
+  background: var(--sage);
+  /* Covers the hairline seam a browser can leave between two bands of one color. */
+  box-shadow: 0 1px 0 var(--sage);
+}
+
+.title-wall {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 0 clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--edge) clamp(3rem, 7vw, 5.5rem);
+  background: var(--sage);
+  color: var(--pine);
+}
+
+.title-wall .crumb {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(2.5rem, 7vw, 5rem);
+}
+
 .series-title {
-  margin-top: 0.75rem;
+  font-family: var(--serif);
+  font-size: clamp(3.25rem, 8.5vw, 7rem);
   font-style: italic;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.title-wall-text {
+  max-width: 30rem;
+  padding-bottom: 0.4rem;
 }
 
 .series-blurb {
-  max-width: 38rem;
-  margin: 0.75rem 0 clamp(1.75rem, 4vw, 2.5rem);
-  color: var(--stone);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--step-1);
+  line-height: 1.45;
 }
 
+.series-facts {
+  margin-top: 1rem;
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.series-page .page {
+  padding-top: clamp(3.5rem, 9vw, 7rem);
+}
+
+/* The way out of a series: the next one, with its painting on its own small wall. */
 .series-next {
-  margin-top: clamp(3rem, 8vw, 5.5rem);
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: clamp(5rem, 12vw, 9rem);
+  color: inherit;
+  text-decoration: none;
+}
+
+.series-next-label {
+  display: block;
+  color: var(--stone);
+  font-size: var(--step--1);
+}
+
+.series-next-title {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--pine);
+  font-family: var(--serif);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.series-next:hover .series-next-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.series-next-wall {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(8rem, 20vw, 14rem);
+  aspect-ratio: 4 / 3;
+  background: var(--sage);
+}
+
+.series-next-wall img {
+  width: 72%;
+  box-shadow: var(--hang-small);
+}
+
+.series-next-wall--small img {
+  width: 38%;
+}
+
+.series-next-wall--mid img {
+  width: 54%;
 }
 
 .works {
@@ -412,49 +514,69 @@ main {
   cursor: zoom-in;
 }
 
-/* Faded Memory: one painting per wall, caption beside it. */
+.works img {
+  width: 100%;
+  box-shadow: var(--hang);
+}
+
+.works .caption {
+  margin-top: 1rem;
+}
+
+/* Faded Memory: one large painting per wall, centered, its label under its left edge.
+   Each <li> carries its photo's width / height as --ratio, so the painting can be sized
+   by height. Two upright paintings in a row hang side by side as a pair, at their real
+   relative size: --height is the canvas height in inches, against the tallest (48 in). */
+.works--walls {
+  --tall: min(76vh, 46rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(5rem, 11vw, 8.5rem) clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
+}
+
 .works--walls > li {
-  display: flex;
-  align-items: flex-end;
-  gap: 2rem;
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, calc(var(--tall) * var(--ratio)));
 }
 
-.works--walls > li + li {
-  margin-top: clamp(3rem, 8vw, 5.5rem);
+.works--walls > li.upright {
+  --tall: min(68vh, 40rem);
+  width: min(100%, calc(var(--tall) * var(--height, 48) / 48 * var(--ratio)));
 }
 
-.works--walls .zoom {
-  flex: 0 1 auto;
-  min-width: 0;
+.works--walls > li.upright:has(+ li.upright) {
+  grid-column: 1;
+  justify-self: end;
 }
 
-.works--walls .caption {
-  flex: 0 0 14rem;
+.works--walls > li.upright + li.upright {
+  grid-column: 2;
+  justify-self: start;
 }
 
-.works--walls img {
-  width: auto;
-  max-height: min(78vh, 56rem);
-}
-
-/* Small Moments: 6 × 6 in paintings, kept small on purpose. */
+/* Small Moments: 6 x 6 in paintings, kept small on purpose, with plenty of wall
+   around them. */
 .works--small {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 17rem));
-  gap: 2.5rem 2rem;
+  grid-template-columns: repeat(3, minmax(0, 15rem));
+  justify-content: center;
+  gap: clamp(3rem, 6vw, 4.5rem) clamp(2rem, 6vw, 5rem);
 }
 
-.works--small .caption {
-  margin-top: 0.75rem;
+.works--small img {
+  box-shadow: var(--hang-small);
 }
 
-/* Cityscapes: 11 × 14 in paintings in rows of three, bottoms level, captions below.
+/* Cityscapes: 11 x 14 in paintings in rows of three, bottoms level, captions below.
    An upright canvas is narrower than one on its side, so every painting is shown at
    the same scale; it is centered in its column with its caption under its left edge. */
 .works--mid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3rem 2rem;
+  grid-template-columns: repeat(3, minmax(0, 20rem));
+  justify-content: center;
+  gap: clamp(3.5rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3.5rem);
   align-items: end;
 }
 
@@ -471,8 +593,7 @@ main {
   }
 }
 
-.works--mid .zoom,
-.works--mid img {
+.works--mid .zoom {
   width: 100%;
 }
 
@@ -480,10 +601,6 @@ main {
 .works--mid .upright .caption {
   width: 78.6%;
   margin-inline: auto;
-}
-
-.works--mid .caption {
-  margin-top: 0.75rem;
 }
 
 /* A painting left alone on the last row goes in the middle. */
@@ -609,6 +726,7 @@ main {
 .text-and-image aside img {
   width: auto;
   max-height: 80vh;
+  box-shadow: var(--hang);
 }
 
 .text-and-image aside .caption {
@@ -780,6 +898,7 @@ main {
 
 .shop-card img {
   width: 100%;
+  box-shadow: var(--hang);
 }
 
 .shop-card .caption {
@@ -824,6 +943,7 @@ main {
 .product-media img {
   width: auto;
   max-height: min(78vh, 56rem);
+  box-shadow: var(--hang);
 }
 
 /* The 6 × 6 in paintings stay small here too. */
@@ -936,24 +1056,37 @@ main {
     max-height: none;
   }
 
-  .works--walls > li {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.875rem;
+  .title-wall {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .works--walls .caption {
-    flex: none;
+  .title-wall-text {
+    margin-top: 1.5rem;
   }
 
-  .works--walls img {
-    max-height: none;
+  /* One painting after another, each the full width of the screen. */
+  .works--walls {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3.5rem;
+  }
+
+  .works--walls > li,
+  .works--walls > li.upright,
+  .works--walls > li.upright:has(+ li.upright),
+  .works--walls > li.upright + li.upright {
+    grid-column: 1;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .works .caption {
+    margin-top: 0.75rem;
   }
 
   .works--small,
   .works--mid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 1.25rem;
+    gap: 2.5rem 1.25rem;
   }
 
   .works--mid > li:last-child:nth-child(3n + 1) {

@@ -31,11 +31,13 @@ Then open http://localhost:8765.
 
 ## Portfolio pages
 
-`portfolio/index.html` lists the series: one painting, a short description and a link for each. Each series has its own page at `portfolio/<series>/index.html` with all of its paintings.
+`portfolio/index.html` lists the series: one painting, a short description and a link for each. Each series has its own page at `portfolio/<series>/index.html` with all of its paintings. A series page opens on a sage "title wall" (the series title, its description, and a line such as "5 oil paintings, 2025–2026" to update when paintings are added), then the paintings, then a link to the next series.
 
-Cityscapes holds paintings that are not part of another series. On its page an upright painting gets `class="upright"` on its `<li>`, which shows it narrower so all the canvases are at the same scale; the list is ordered so the upright ones fall in the middle column.
+- **Faded Memory** hangs one large painting per row, centered. Each `<li>` has `style="--ratio: …"`, the photo's width divided by its height, so the painting can be sized by height. Two upright paintings in a row get `class="upright"` and hang side by side as a pair; their `--height` is the canvas height in inches, so they show at their real relative size.
+- **Small Moments** hangs the 6 × 6 in paintings small, three to a row.
+- **Cityscapes** holds paintings that are not part of another series, three to a row. An upright painting gets `class="upright"` on its `<li>`, which shows it narrower so all the canvases are at the same scale; the list is ordered so the upright ones fall in the middle column.
 
-To add a series, copy one of the series folders, change the title, description and paintings, add an `<li>` for it in `portfolio/index.html`, and update the "Next series" link at the bottom of the series pages so they still lead from one to the next.
+To add a series, copy one of the series folders, change the title, description and paintings, add an `<li>` for it in `portfolio/index.html`, and update the "Next series" link at the bottom of the series pages (its title and painting) so they still lead from one to the next.
 
 ## Shop
 

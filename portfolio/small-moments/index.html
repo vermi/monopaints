@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
   <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
+<body class="series-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="home-link" href="/"><span class="wordmark" aria-hidden="true"></span><span class="visually-hidden">Mono Munkhjargal, home</span></a>
@@ -34,75 +34,88 @@
     </nav>
   </header>
 
-  <main class="page" id="main">
-    <p class="crumb"><a href="/portfolio/">Portfolio</a></p>
-    <h1 class="page-title series-title">Small Moments</h1>
-    <p class="series-blurb">An ongoing series of 6 × 6 inch paintings, begun in 2026 and planned at 30, of scenes that stopped me on my walks after moving to Chicago.</p>
+  <main id="main">
+    <div class="title-wall">
+      <p class="crumb"><a href="/portfolio/">Portfolio</a></p>
+      <h1 class="series-title">Small Moments</h1>
+      <div class="title-wall-text">
+        <p class="series-blurb">An ongoing series of 6 × 6 inch paintings, begun in 2026 and planned at 30, of scenes that stopped me on my walks after moving to Chicago.</p>
+        <p class="series-facts">6 oil paintings, 2026</p>
+      </div>
+    </div>
 
-    <ul class="works works--small">
-      <li>
-        <button class="zoom" type="button" data-full="/assets/works/reach-1600.jpg">
-          <span class="visually-hidden">View larger: </span>
-          <img src="/assets/works/reach-800.jpg"
-               srcset="/assets/works/reach-800.jpg 800w, /assets/works/reach-1600.jpg 1600w"
-               sizes="(max-width: 52rem) 50vw, 17rem" width="800" height="800"
-               alt="Reach: a roofless ruin of brick walls and empty window frames, with a small green plant growing from the top.">
-        </button>
-        <p class="caption"><span class="title">Reach</span>, 2026<br>Oil on canvas, 6 × 6 in</p>
-      </li>
-      <li>
-        <button class="zoom" type="button" data-full="/assets/works/flow-1600.jpg">
-          <span class="visually-hidden">View larger: </span>
-          <img src="/assets/works/flow-800.jpg"
-               srcset="/assets/works/flow-800.jpg 800w, /assets/works/flow-1600.jpg 1600w"
-               sizes="(max-width: 52rem) 50vw, 17rem" width="800" height="800"
-               alt="Flow: a red brick building on a rocky shore, with waves breaking below a gray sky.">
-        </button>
-        <p class="caption"><span class="title">Flow</span>, 2026<br>Oil on canvas, 6 × 6 in</p>
-      </li>
-      <li>
-        <button class="zoom" type="button" data-full="/assets/works/expand-1600.jpg">
-          <span class="visually-hidden">View larger: </span>
-          <img src="/assets/works/expand-800.jpg"
-               srcset="/assets/works/expand-800.jpg 800w, /assets/works/expand-1600.jpg 1600w"
-               sizes="(max-width: 52rem) 50vw, 17rem" width="800" height="800"
-               alt="Expand: a half-demolished apartment building with a yellow excavator at its base.">
-        </button>
-        <p class="caption"><span class="title">Expand</span>, 2026<br>Oil on canvas, 6 × 6 in</p>
-      </li>
-      <li>
-        <button class="zoom" type="button" data-full="/assets/works/climb-1600.jpg">
-          <span class="visually-hidden">View larger: </span>
-          <img src="/assets/works/climb-800.jpg"
-               srcset="/assets/works/climb-800.jpg 800w, /assets/works/climb-1600.jpg 1600w"
-               sizes="(max-width: 52rem) 50vw, 17rem" width="800" height="800" loading="lazy"
-               alt="Climb: a dark house covered in climbing green vines, behind a low wall.">
-        </button>
-        <p class="caption"><span class="title">Climb</span>, 2026<br>Oil on canvas, 6 × 6 in</p>
-      </li>
-      <li>
-        <button class="zoom" type="button" data-full="/assets/works/settle-1600.jpg">
-          <span class="visually-hidden">View larger: </span>
-          <img src="/assets/works/settle-800.jpg"
-               srcset="/assets/works/settle-800.jpg 800w, /assets/works/settle-1600.jpg 1600w"
-               sizes="(max-width: 52rem) 50vw, 17rem" width="800" height="791" loading="lazy"
-               alt="Settle: a sagging wooden house with a steep roof under a purple-gray sky.">
-        </button>
-        <p class="caption"><span class="title">Settle</span>, 2026<br>Oil on canvas, 6 × 6 in</p>
-      </li>
-      <li>
-        <button class="zoom" type="button" data-full="/assets/works/narrow-1600.jpg">
-          <span class="visually-hidden">View larger: </span>
-          <img src="/assets/works/narrow-800.jpg"
-               srcset="/assets/works/narrow-800.jpg 800w, /assets/works/narrow-1600.jpg 1600w"
-               sizes="(max-width: 52rem) 50vw, 17rem" width="800" height="800" loading="lazy"
-               alt="Narrow: a narrow alley between tall brick walls, with sunlight falling across the pavement.">
-        </button>
-        <p class="caption"><span class="title">Narrow</span>, 2026<br>Oil on canvas, 6 × 6 in</p>
-      </li>
-    </ul>
+    <div class="page">
+      <ul class="works works--small">
+        <li>
+          <button class="zoom" type="button" data-full="/assets/works/reach-1600.jpg">
+            <span class="visually-hidden">View larger: </span>
+            <img src="/assets/works/reach-800.jpg"
+                 srcset="/assets/works/reach-800.jpg 800w, /assets/works/reach-1600.jpg 1600w"
+                 sizes="(max-width: 52rem) 50vw, 15rem" width="800" height="800"
+                 alt="Reach: a roofless ruin of brick walls and empty window frames, with a small green plant growing from the top.">
+          </button>
+          <p class="caption"><span class="title">Reach</span>, 2026<br>Oil on canvas, 6 × 6 in</p>
+        </li>
+        <li>
+          <button class="zoom" type="button" data-full="/assets/works/flow-1600.jpg">
+            <span class="visually-hidden">View larger: </span>
+            <img src="/assets/works/flow-800.jpg"
+                 srcset="/assets/works/flow-800.jpg 800w, /assets/works/flow-1600.jpg 1600w"
+                 sizes="(max-width: 52rem) 50vw, 15rem" width="800" height="800"
+                 alt="Flow: a red brick building on a rocky shore, with waves breaking below a gray sky.">
+          </button>
+          <p class="caption"><span class="title">Flow</span>, 2026<br>Oil on canvas, 6 × 6 in</p>
+        </li>
+        <li>
+          <button class="zoom" type="button" data-full="/assets/works/expand-1600.jpg">
+            <span class="visually-hidden">View larger: </span>
+            <img src="/assets/works/expand-800.jpg"
+                 srcset="/assets/works/expand-800.jpg 800w, /assets/works/expand-1600.jpg 1600w"
+                 sizes="(max-width: 52rem) 50vw, 15rem" width="800" height="800"
+                 alt="Expand: a half-demolished apartment building with a yellow excavator at its base.">
+          </button>
+          <p class="caption"><span class="title">Expand</span>, 2026<br>Oil on canvas, 6 × 6 in</p>
+        </li>
+        <li>
+          <button class="zoom" type="button" data-full="/assets/works/climb-1600.jpg">
+            <span class="visually-hidden">View larger: </span>
+            <img src="/assets/works/climb-800.jpg"
+                 srcset="/assets/works/climb-800.jpg 800w, /assets/works/climb-1600.jpg 1600w"
+                 sizes="(max-width: 52rem) 50vw, 15rem" width="800" height="800" loading="lazy"
+                 alt="Climb: a dark house covered in climbing green vines, behind a low wall.">
+          </button>
+          <p class="caption"><span class="title">Climb</span>, 2026<br>Oil on canvas, 6 × 6 in</p>
+        </li>
+        <li>
+          <button class="zoom" type="button" data-full="/assets/works/settle-1600.jpg">
+            <span class="visually-hidden">View larger: </span>
+            <img src="/assets/works/settle-800.jpg"
+                 srcset="/assets/works/settle-800.jpg 800w, /assets/works/settle-1600.jpg 1600w"
+                 sizes="(max-width: 52rem) 50vw, 15rem" width="800" height="791" loading="lazy"
+                 alt="Settle: a sagging wooden house with a steep roof under a purple-gray sky.">
+          </button>
+          <p class="caption"><span class="title">Settle</span>, 2026<br>Oil on canvas, 6 × 6 in</p>
+        </li>
+        <li>
+          <button class="zoom" type="button" data-full="/assets/works/narrow-1600.jpg">
+            <span class="visually-hidden">View larger: </span>
+            <img src="/assets/works/narrow-800.jpg"
+                 srcset="/assets/works/narrow-800.jpg 800w, /assets/works/narrow-1600.jpg 1600w"
+                 sizes="(max-width: 52rem) 50vw, 15rem" width="800" height="800" loading="lazy"
+                 alt="Narrow: a narrow alley between tall brick walls, with sunlight falling across the pavement.">
+          </button>
+          <p class="caption"><span class="title">Narrow</span>, 2026<br>Oil on canvas, 6 × 6 in</p>
+        </li>
+      </ul>
 
-    <p class="series-next">Next series: <a href="/portfolio/cityscapes/">Cityscapes</a></p>
+      <a class="series-next" href="/portfolio/cityscapes/">
+        <span class="series-next-text">
+          <span class="series-next-label">Next series</span>
+          <span class="series-next-title">Cityscapes</span>
+        </span>
+        <span class="series-next-wall series-next-wall--mid"><img src="/assets/works/autumn-800.jpg" width="800" height="615" loading="lazy" alt=""></span>
+      </a>
+    </div>
   </main>
 
   <dialog class="lightbox" aria-label="Painting viewer">
