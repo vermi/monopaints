@@ -27,7 +27,13 @@ Then open http://localhost:8765.
 
 1. Put the photo in `import/` and add its path to `WORKS` in `tools/build_images.py` (needs Pillow: `pip install pillow`). `import/` is ignored by git, so the original photo and its camera data are never published.
 2. Run `python3 tools/build_images.py`, or `python3 tools/build_images.py <slug>` to make only that painting's copies. It writes 800px and 1600px copies to `assets/works/` and strips camera metadata such as GPS location. After that the photo can be removed from `import/`; later runs keep the copies already made.
-3. In `portfolio/index.html`, copy an existing `<li>` block and change the file names, `width`/`height`, alt text and caption.
+3. In the painting's series page (`portfolio/faded-memory/index.html` or `portfolio/small-moments/index.html`), copy an existing `<li>` block and change the file names, `width`/`height`, alt text and caption. Then update the painting count for that series in `portfolio/index.html`.
+
+## Portfolio pages
+
+`portfolio/index.html` lists the series: one painting, a short description and a link for each. Each series has its own page at `portfolio/<series>/index.html` with all of its paintings.
+
+To add a series, copy one of the series folders, change the title, description and paintings, add an `<li>` for it in `portfolio/index.html`, and update the "Next series" link at the bottom of the series pages so they still lead from one to the next.
 
 ## Shop
 
