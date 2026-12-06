@@ -25,13 +25,13 @@ Then open http://localhost:8765.
 
 ## Add or replace a painting
 
-1. Add the photo's path to `WORKS` in `tools/build_images.py` (needs Pillow: `pip install pillow`).
-2. Run `python3 tools/build_images.py`. It writes 800px and 1600px copies to `assets/works/` and strips camera metadata such as GPS location.
+1. Put the photo in `import/` and add its path to `WORKS` in `tools/build_images.py` (needs Pillow: `pip install pillow`). `import/` is ignored by git, so the original photo and its camera data are never published.
+2. Run `python3 tools/build_images.py`, or `python3 tools/build_images.py <slug>` to make only that painting's copies. It writes 800px and 1600px copies to `assets/works/` and strips camera metadata such as GPS location. After that the photo can be removed from `import/`; later runs keep the copies already made.
 3. In `portfolio/index.html`, copy an existing `<li>` block and change the file names, `width`/`height`, alt text and caption.
 
 ## Shop
 
-The shop is built from `data/shop.json`. Each painting has a title, size, canvas `profile` and `depth_in` (for example `"Gallery"` and `"1 1/2"`), `price_usd`, a `status` (`available`; `soon`, which shows the price with "Available soon" and no buy button; `sold`; or `hidden` to leave it out of the shop) and `checkout` (`true` for a Stripe buy button, `false` for an "Email to buy" button).
+The shop is built from `data/shop.json`. Each painting has a title, size, `series` (the id of one of the series listed at the top of the file, or `null` for a painting that is not in a series), canvas `profile` and `depth_in` (for example `"Gallery"` and `"1 1/2"`), `price_usd`, a `status` (`available`; `soon`, which shows the price with "Available soon" and no buy button; `sold`; or `hidden` to leave it out of the shop) and `checkout` (`true` for a Stripe buy button, `false` for an "Email to buy" button).
 
 The shop page lists paintings that can be bought first, then "available soon", then sold. Visitors can re-sort by price or series with the "Sort by" menu (`assets/site.js`).
 

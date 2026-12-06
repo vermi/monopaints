@@ -137,7 +137,8 @@ def product_id(work):
 
 def product_fields(data, work):
     settings = data["settings"]
-    series = next(s["title"] for s in data["series"] if s["id"] == work["series"])
+    series = next((s["title"] for s in data["series"] if s["id"] == work.get("series")), "")
+    from_series = f" From the series {series}." if series else ""
     deep = ""
     if work.get("depth_in"):
         # Plain text for Stripe: "1 1/2" becomes "1-1/2".
@@ -147,7 +148,7 @@ def product_fields(data, work):
     return {
         "name": work["title"],
         "description": f"Original oil painting on canvas, {work['height_in']} x {work['width_in']} in{deep}, "
-                       f"{work['year']}. From the series {series}. One of a kind.",
+                       f"{work['year']}.{from_series} One of a kind.",
         "images": [f"{settings['site']}/assets/works/{work['slug']}-1600.jpg"],
         "url": f"{settings['site']}/shop/{work['slug']}/",
         "type": "good",

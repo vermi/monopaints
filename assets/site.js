@@ -68,11 +68,14 @@
     const num = (item, key) => Number(item.dataset[key]);
     const asListed = (a, b) => num(a, "index") - num(b, "index");
     const availableFirst = (a, b) => num(a, "rank") - num(b, "rank") || asListed(a, b);
+    // Paintings that are not in a series go after the ones that are.
+    const noSeries = (item) => Number(item.dataset.series === "");
     const orders = {
       availability: availableFirst,
       "price-asc": (a, b) => num(a, "price") - num(b, "price") || availableFirst(a, b),
       "price-desc": (a, b) => num(b, "price") - num(a, "price") || availableFirst(a, b),
-      series: (a, b) => a.dataset.series.localeCompare(b.dataset.series) || asListed(a, b),
+      series: (a, b) =>
+        noSeries(a) - noSeries(b) || a.dataset.series.localeCompare(b.dataset.series) || asListed(a, b),
     };
     const apply = (order) => items.slice().sort(orders[order]).forEach((item) => list.appendChild(item));
 

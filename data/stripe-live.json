@@ -67,6 +67,72 @@
         "US"
       ],
       "tax": true
+    },
+    "after-work": {
+      "link_id": "plink_1UjTBOBe248S9jCnFn1GPQyr",
+      "url": "https://buy.stripe.com/bJeaEWgFkaLxe5a2gjbEA0c",
+      "amount": 100000,
+      "price": "price_1UjTBBBe248S9jCnPzW8Tzez",
+      "shipping_rate": null,
+      "countries": [
+        "US"
+      ],
+      "tax": true
+    },
+    "autumn": {
+      "link_id": "plink_1UjTBRBe248S9jCnv5jrVxjU",
+      "url": "https://buy.stripe.com/cNi6oGcp44n98KQf35bEA0d",
+      "amount": 100000,
+      "price": "price_1UjTBDBe248S9jCnWicfYl4u",
+      "shipping_rate": null,
+      "countries": [
+        "US"
+      ],
+      "tax": true
+    },
+    "heading-back-home": {
+      "link_id": "plink_1UjTBTBe248S9jCn8eilg482",
+      "url": "https://buy.stripe.com/aFa5kCfBg06Tf9edZ1bEA0e",
+      "amount": 100000,
+      "price": "price_1UjTBFBe248S9jCnUW8FcYGI",
+      "shipping_rate": null,
+      "countries": [
+        "US"
+      ],
+      "tax": true
+    },
+    "jupiter": {
+      "link_id": "plink_1UjTBWBe248S9jCnLKL4EG4g",
+      "url": "https://buy.stripe.com/bJe28q3Sy2f1bX29ILbEA0f",
+      "amount": 100000,
+      "price": "price_1UjTBGBe248S9jCnbeueX4x4",
+      "shipping_rate": null,
+      "countries": [
+        "US"
+      ],
+      "tax": true
+    },
+    "our-lady-of-the-holy-family": {
+      "link_id": "plink_1UjTBZBe248S9jCncKeDwOZi",
+      "url": "https://buy.stripe.com/7sY7sK60GbPB3qw5svbEA0g",
+      "amount": 100000,
+      "price": "price_1UjTBIBe248S9jCnWiY0MUE2",
+      "shipping_rate": null,
+      "countries": [
+        "US"
+      ],
+      "tax": true
+    },
+    "sunset": {
+      "link_id": "plink_1UjTBbBe248S9jCnGELzr67n",
+      "url": "https://buy.stripe.com/4gM5kC74Kf1N0ek2gjbEA0h",
+      "amount": 100000,
+      "price": "price_1UjTBJBe248S9jCnEALYvQ2S",
+      "shipping_rate": null,
+      "countries": [
+        "US"
+      ],
+      "tax": true
     }
   }
 }

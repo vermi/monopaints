@@ -15,7 +15,9 @@
         "18x24": null,
         "24x30": null,
         "40x30": null,
-        "48x36": null
+        "48x36": null,
+        "11x14": 0,
+        "14x11": 0
       }
     },
     "stripe_tax": true
@@ -195,6 +197,96 @@
       "alt": "Narrow: a narrow alley between tall brick walls, with sunlight falling across the pavement.",
       "profile": "Museum",
       "depth_in": "2"
+    },
+    {
+      "slug": "after-work",
+      "title": "After Work",
+      "year": 2026,
+      "height_in": 11,
+      "width_in": 14,
+      "series": null,
+      "price_usd": 1000,
+      "status": "available",
+      "checkout": true,
+      "note": "",
+      "alt": "After Work: a yellow excavator and a pile of rubble on a demolition site, with orange and green brick buildings behind it under a gray sky.",
+      "profile": "Traditional",
+      "depth_in": "7/8"
+    },
+    {
+      "slug": "autumn",
+      "title": "Autumn",
+      "year": 2026,
+      "height_in": 11,
+      "width_in": 14,
+      "series": null,
+      "price_usd": 1000,
+      "status": "available",
+      "checkout": true,
+      "note": "",
+      "alt": "Autumn: a city street corner with one bright yellow tree in front of dark brick buildings, and a person walking on the sidewalk.",
+      "profile": "Traditional",
+      "depth_in": "7/8"
+    },
+    {
+      "slug": "heading-back-home",
+      "title": "Heading Back Home",
+      "year": 2026,
+      "height_in": 11,
+      "width_in": 14,
+      "series": null,
+      "price_usd": 1000,
+      "status": "available",
+      "checkout": true,
+      "note": "",
+      "alt": "Heading Back Home: cars on a wide highway seen from above, with tall brick buildings on the left under a blue sky with streaked clouds.",
+      "profile": "Traditional",
+      "depth_in": "7/8"
+    },
+    {
+      "slug": "jupiter",
+      "title": "Jupiter",
+      "year": 2026,
+      "height_in": 14,
+      "width_in": 11,
+      "series": null,
+      "price_usd": 1000,
+      "status": "available",
+      "checkout": true,
+      "note": "",
+      "alt": "Jupiter: a city street and river at night seen from above, with lit windows and one small bright point in the dark blue sky.",
+      "profile": "Traditional",
+      "depth_in": "7/8"
+    },
+    {
+      "slug": "our-lady-of-the-holy-family",
+      "title": "Our Lady of the Holy Family",
+      "year": 2026,
+      "height_in": 11,
+      "width_in": 14,
+      "series": null,
+      "price_usd": 1000,
+      "status": "available",
+      "checkout": true,
+      "note": "",
+      "alt": "Our Lady of the Holy Family: a view over rooftops and yellow autumn trees to a green church spire, under a gray sky.",
+      "profile": "Traditional",
+      "depth_in": "7/8"
+    },
+    {
+      "slug": "sunset",
+      "title": "Sunset",
+      "year": 2026,
+      "height_in": 14,
+      "width_in": 11,
+      "series": null,
+      "price_usd": 1000,
+      "status": "available",
+      "checkout": true,
+      "note": "",
+      "alt": "Sunset: a park with bare trees, a curving path and a stone urn holding orange flowers.",
+      "profile": "Traditional",
+      "depth_in": "7/8"
     }
   ]
 }

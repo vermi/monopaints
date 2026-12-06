@@ -635,15 +635,31 @@ main {
   list-style: none;
 }
 
-/* The 6 × 6 in paintings stay smaller than the large canvases. */
-.shop-card--small img {
-  max-width: 17rem;
-}
-
 .shop-card {
   display: block;
   color: inherit;
   text-decoration: none;
+}
+
+/* Each card takes two rows of the grid, one for the painting and one for the caption,
+   so a short caption next to a long one does not move its painting off the line. */
+@supports (grid-template-rows: subgrid) {
+  .shop-grid > li,
+  .shop-card {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .shop-card img {
+    align-self: end;
+  }
+}
+
+/* The 6 × 6 in paintings stay smaller than the large canvases. */
+.shop-card--small img {
+  max-width: 17rem;
 }
 
 .shop-card img {
@@ -844,6 +860,12 @@ main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem 1.25rem;
     align-items: start;
+  }
+
+  .shop-grid > li,
+  .shop-card {
+    display: block;
+    grid-row: auto;
   }
 
   .shop-card--small img {

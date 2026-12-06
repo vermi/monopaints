@@ -77,6 +77,17 @@ def facts(work):
     return f"Original oil painting on canvas, {size(work)}{deep}, {work['year']}."
 
 
+def series_title(data, work):
+    """Title of the painting's series, or "" for a painting that is not in one."""
+    return next((s["title"] for s in data["series"] if s["id"] == work.get("series")), "")
+
+
+def from_series(data, work):
+    """Sentence for descriptions: " From the series Small Moments.", or ""."""
+    title = series_title(data, work)
+    return f" From the series {title}." if title else ""
+
+
 def image_size(slug, width):
     with Image.open(os.path.join(WORKS_DIR, f"{slug}-{width}.jpg")) as im:
         return im.size
@@ -177,7 +188,8 @@ def price_line(work):
 def card(data, work, index):
     settings = data["settings"]
     slug = work["slug"]
-    series = next(s["title"] for s in data["series"] if s["id"] == work["series"])
+    series = series_title(data, work)
+    series_line = f"\n              {e(series)}<br>" if series else ""
     w, h = image_size(slug, 800)
     small = " shop-card--small" if work["height_in"] <= 8 and work["width_in"] <= 8 else ""
     # The data attributes are what the sort menu in site.js orders by.
@@ -188,8 +200,7 @@ def card(data, work, index):
                  sizes="(max-width: 52rem) 50vw, 23rem" width="{w}" height="{h}" loading="lazy" alt="">
             <span class="caption">
               <span class="title">{e(work["title"])}</span>, {work["year"]}<br>
-              {e(settings["medium"])}, {size(work)}<br>
-              {e(series)}<br>
+              {e(settings["medium"])}, {size(work)}<br>{series_line}
               {price_line(work)}
             </span>
           </a>
@@ -204,7 +215,7 @@ def shop_index(data, test):
     indexed = sorted(enumerate(listed), key=lambda pair: (LISTED.index(pair[1]["status"]), pair[0]))
     cards = "\n".join(card(data, work, index) for index, work in indexed)
     email = settings["email"]
-    description = "Original oil paintings by Mono Munkhjargal for sale, from the series Faded Memory and Small Moments."
+    description = "Original oil paintings by Mono Munkhjargal for sale. There is only one of each."
     body = f"""
   <main class="page" id="main">
     <h1 class="page-title">Shop</h1>
@@ -236,7 +247,7 @@ def product_page(data, work, links, test):
     email = settings["email"]
     slug = work["slug"]
     title = work["title"]
-    series = next(s["title"] for s in data["series"] if s["id"] == work["series"])
+    series = series_title(data, work)
     w, h = image_size(slug, 1600)
     path = f"/shop/{slug}/"
     image = f"{site}/assets/works/{slug}-1600.jpg"
@@ -266,7 +277,7 @@ def product_page(data, work, links, test):
         "@type": "Product",
         "name": title,
         "image": image,
-        "description": f"{facts(work)} From the series {series}.",
+        "description": f"{facts(work)}{from_series(data, work)}",
         "brand": {"@type": "Brand", "name": settings["artist"]},
         "offers": offer,
     }
@@ -277,6 +288,7 @@ def product_page(data, work, links, test):
     )
 
     deep = f"<br>{e(profile(work))}" if profile(work) else ""
+    series_line = f'\n        <p class="product-series">{e(series)}</p>' if series else ""
     small = " product--small" if work["height_in"] <= 8 and work["width_in"] <= 8 else ""
     note = f'\n        <p class="product-note">{e(work["note"])}</p>' if work.get("note") else ""
     shipping = f" {e(settings['shipping_note'])}" if settings.get("shipping_note") else ""
@@ -315,8 +327,7 @@ def product_page(data, work, links, test):
           <p class="caption" hidden><span class="title">{e(title)}</span>, {work["year"]}<br>{e(settings["medium"])}, {size(work)}</p>
         </li>
       </ul>
-      <div class="product-info">
-        <p class="product-series">{e(series)}</p>
+      <div class="product-info">{series_line}
         <h1 class="product-title">{e(title)}</h1>
         <p class="product-facts">{work["year"]}<br>{e(settings["medium"])}<br>{size(work)}{deep}</p>{note}
 {buy}
@@ -343,7 +354,6 @@ def thanks_page(data, test):
 def write_feed(data):
     settings = data["settings"]
     site = settings["site"]
-    names = {s["id"]: s["title"] for s in data["series"]}
     fields = ["id", "title", "description", "availability", "condition", "price",
               "link", "image_link", "brand", "google_product_category", "quantity_to_sell_on_facebook"]
     with open(os.path.join(SHOP, "feed.csv"), "w", newline="", encoding="utf-8") as f:
@@ -356,7 +366,7 @@ def write_feed(data):
             writer.writerow({
                 "id": work["slug"],
                 "title": work["title"],
-                "description": f"{facts(work)} From the series {names[work['series']]}. One of a kind.",
+                "description": f"{facts(work)}{from_series(data, work)} One of a kind.",
                 "availability": "out of stock" if sold else "in stock",
                 "condition": "new",
                 "price": f"{work['price_usd']}.00 USD",
